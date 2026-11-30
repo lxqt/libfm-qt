@@ -39,9 +39,9 @@
 &lt;/ul&gt;</source>
         <translation>&lt;b&gt;Komandrindā var izmantot šos īpašos kodus:&lt;/b&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;%f&lt;/b&gt;: viena faila nosaukums&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;%F&lt;/b&gt;: vairāku failu nosaukumi&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;%u&lt;/b&gt;: viena faila URI&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;%f&lt;/b&gt;: vienas datnes nosaukums&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;%F&lt;/b&gt;: vairāku datņu nosaukumi&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;%u&lt;/b&gt;: vienas datnes URI&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;%U&lt;/b&gt;: vairāki URI&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
@@ -58,7 +58,7 @@
     <message>
         <location filename="../app-chooser-dialog.ui" line="109"/>
         <source>Set selected application as default action of this file type</source>
-        <translation>Iestatīt atlasīto lietotni kā šī failu tipa noklusējuma darbību</translation>
+        <translation>Iestatīt atlasīto lietotni kā šī datņu tipa noklusējuma darbību</translation>
     </message>
 </context>
 <context>
@@ -99,7 +99,7 @@
     <message>
         <location filename="../exec-file.ui" line="14"/>
         <source>Execute file</source>
-        <translation>Izpildīt failu</translation>
+        <translation>Izpildīt datni</translation>
     </message>
     <message>
         <location filename="../exec-file.ui" line="42"/>
@@ -124,7 +124,7 @@
     <message>
         <location filename="../exec-file.ui" line="102"/>
         <source>Remember for next files of this kind</source>
-        <translation>Atcerēties šāda veida failiem</translation>
+        <translation>Atcerēties šāda veida datnēm</translation>
     </message>
 </context>
 <context>
@@ -137,12 +137,12 @@
     <message>
         <location filename="../filedialog.ui" line="65"/>
         <source>File name:</source>
-        <translation>Faila nosaukums:</translation>
+        <translation>Datnes nosaukums:</translation>
     </message>
     <message>
         <location filename="../filedialog.ui" line="85"/>
         <source>File type:</source>
-        <translation>Faila tips:</translation>
+        <translation>Datnes tips:</translation>
     </message>
 </context>
 <context>
@@ -150,7 +150,7 @@
     <message>
         <location filename="../file-operation-dialog.ui" line="42"/>
         <source>Destination:</source>
-        <translation>Galamērķis:</translation>
+        <translation>Mērķis:</translation>
     </message>
     <message>
         <location filename="../file-operation-dialog.ui" line="65"/>
@@ -175,7 +175,7 @@
     <message>
         <location filename="../file-operation-dialog.ui" line="99"/>
         <source>Files processed:</source>
-        <translation>Apstrādātie faili:</translation>
+        <translation>Apstrādātās datnes:</translation>
     </message>
 </context>
 <context>
@@ -183,7 +183,7 @@
     <message>
         <location filename="../file-props.ui" line="14"/>
         <source>File Properties</source>
-        <translation>Faila īpašības</translation>
+        <translation>Datnes īpašības</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="41"/>
@@ -198,7 +198,7 @@
     <message>
         <location filename="../file-props.ui" line="132"/>
         <source>File type:</source>
-        <translation>Faila tips:</translation>
+        <translation>Datnes tips:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="155"/>
@@ -208,7 +208,7 @@
     <message>
         <location filename="../file-props.ui" line="195"/>
         <source>File size:</source>
-        <translation>Faila izmērs:</translation>
+        <translation>Datnes izmērs:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="218"/>
@@ -303,7 +303,7 @@
     <message>
         <location filename="../file-props.ui" line="562"/>
         <source>Make the file executable</source>
-        <translation>Padarīt failu izpildāmu</translation>
+        <translation>Padarīt datņu izpildāmu</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="603"/>
@@ -344,7 +344,7 @@
     <message>
         <location filename="../file-props.ui" line="792"/>
         <source>Advanced Mode</source>
-        <translation>Paplašinātais režīms</translation>
+        <translation>Papildu režīms</translation>
     </message>
 </context>
 <context>
@@ -360,7 +360,7 @@
     <message>
         <location filename="../appchooserdialog.cpp" line="288"/>
         <source>Select an application to open &quot;%1&quot; files</source>
-        <translation>Izvēlieties lietotni, ar ko atvērt „%1” failus</translation>
+        <translation>Izvēlieties lietotni, ar ko atvērt „%1” datnes</translation>
     </message>
 </context>
 <context>
@@ -373,7 +373,7 @@
     <message>
         <location filename="../createnewmenu.cpp" line="66"/>
         <source>Blank File</source>
-        <translation>Tukšs fails</translation>
+        <translation>Tukša datne</translation>
     </message>
 </context>
 <context>
@@ -459,20 +459,20 @@
         <location filename="../execfiledialog.cpp" line="40"/>
         <source>This file &apos;%1&apos; seems to be a desktop entry.
 What do you want to do with it?</source>
-        <translation>Šķiet, ka fails „%1” ir darbvirsmas ieraksts (.desktop).
+        <translation>Šķiet, ka datne „%1” ir darbvirsmas ieraksts (.desktop).
 Ko vēlaties ar to darīt?</translation>
     </message>
     <message>
         <location filename="../execfiledialog.cpp" line="46"/>
         <source>This text file &apos;%1&apos; seems to be an executable script.
 What do you want to do with it?</source>
-        <translation>Šķiet, ka teksta fails „%1” ir izpildāms skripts.
+        <translation>Šķiet, ka teksta datne „%1” ir izpildāms skripts.
 Ko vēlaties ar to darīt?</translation>
     </message>
     <message>
         <location filename="../execfiledialog.cpp" line="51"/>
         <source>This file &apos;%1&apos; is executable. Do you want to execute it?</source>
-        <translation>Fails „%1” ir izpildāms. Vai vēlaties to izpildīt?</translation>
+        <translation>Datne „%1” ir izpildāms. Vai vēlaties to izpildīt?</translation>
     </message>
 </context>
 <context>
@@ -568,7 +568,7 @@ Ko vēlaties ar to darīt?</translation>
     <message>
         <location filename="../filedialog.cpp" line="233"/>
         <source>Show File Tooltips</source>
-        <translation>Rādīt failu paskaidres</translation>
+        <translation>Rādīt datņu paskaidres</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="240"/>
@@ -589,7 +589,7 @@ Ko vēlaties ar to darīt?</translation>
     <message>
         <location filename="../filedialog.cpp" line="605"/>
         <source>Please select a file</source>
-        <translation>Lūdzu, atlasiet failu</translation>
+        <translation>Lūdzu, atlasiet datni</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="681"/>
@@ -611,7 +611,7 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../filedialog.cpp" line="1059"/>
         <source>&quot;%1&quot; is not a file</source>
-        <translation>„%1” nav fails</translation>
+        <translation>„%1” nav datne</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="1213"/>
@@ -628,7 +628,7 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../filedialog.cpp" line="1223"/>
         <source>All Files (*)</source>
-        <translation>Visi faili (*)</translation>
+        <translation>Visas datnes (*)</translation>
     </message>
 </context>
 <context>
@@ -636,12 +636,12 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../filedialoghelper.cpp" line="137"/>
         <source>Open File</source>
-        <translation>Atvērt failu</translation>
+        <translation>Atvērt datni</translation>
     </message>
     <message>
         <location filename="../filedialoghelper.cpp" line="138"/>
         <source>Save File</source>
-        <translation>Saglabāt failu</translation>
+        <translation>Saglabāt datni</translation>
     </message>
 </context>
 <context>
@@ -667,15 +667,15 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../filemenu.cpp" line="419"/>
         <source>Many files</source>
-        <translation>Daudz failu</translation>
+        <translation>Daudz datņu</translation>
     </message>
     <message numerus="yes">
         <location filename="../filemenu.cpp" line="420"/>
         <source>Do you want to open these %1 files?</source>
         <translation>
-            <numerusform>Vai vēlaties atvērt visus šos failus (%1)?</numerusform>
-            <numerusform>Vai vēlaties atvērt visus šos failus (%1)?</numerusform>
-            <numerusform>Vai vēlaties atvērt visus šos failus (%1)?</numerusform>
+            <numerusform>Vai vēlaties atvērt visas šīs datnes (%1)?</numerusform>
+            <numerusform>Vai vēlaties atvērt visas šīs datnes (%1)?</numerusform>
+            <numerusform>Vai vēlaties atvērt visas šīs datnes (%1)?</numerusform>
         </translation>
     </message>
     <message>
@@ -712,7 +712,7 @@ Vai vēlaties to aizstāt?</translation>
         <location filename="../filemenu.cpp" line="229"/>
         <location filename="../filemenu.cpp" line="547"/>
         <source>&amp;Move to Trash</source>
-        <translation>&amp;Pārvietot uz miskasti</translation>
+        <translation>&amp;Pārvietot uz atkritni</translation>
     </message>
     <message>
         <location filename="../filemenu.cpp" line="233"/>
@@ -757,12 +757,12 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../filemenu.cpp" line="376"/>
         <source>Trust selected executables</source>
-        <translation>Uzticēties atlasītajiem izpildāmajiem failiem</translation>
+        <translation>Uzticēties atlasītajām izpildāmajām datnēm</translation>
     </message>
     <message>
         <location filename="../filemenu.cpp" line="377"/>
         <source>Trust this executable</source>
-        <translation>Uzticēties šim izpildāmajam failam</translation>
+        <translation>Uzticēties šai izpildāmajai datnei</translation>
     </message>
     <message>
         <location filename="../filemenu.cpp" line="482"/>
@@ -787,7 +787,7 @@ Vai vēlaties to aizstāt?</translation>
         <location filename="../fileoperation.cpp" line="318"/>
         <source>Some files cannot be moved to trash can because the underlying file systems don&apos;t support this operation.
 Do you want to delete them instead?</source>
-        <translation>Dažus failus nevar pārvietot uz miskasti, jo to failu sistēmas neatbalsta šo darbību.
+        <translation>Dažas datnes nevar pārvietot uz atkritni, jo to datņu sistēmas neatbalsta šo darbību.
 Vai vēlaties tos dzēst?</translation>
     </message>
     <message>
@@ -800,18 +800,18 @@ Vai vēlaties tos dzēst?</translation>
         <location filename="../fileoperation.cpp" line="405"/>
         <source>Do you want to delete the selected file(s)?</source>
         <translation>
-            <numerusform>Vai vēlaties dzēst atlasīto failu?</numerusform>
-            <numerusform>Vai vēlaties dzēst atlasītos failus?</numerusform>
-            <numerusform>Vai vēlaties dzēst atlasītos failus?</numerusform>
+            <numerusform>Vai vēlaties dzēst atlasīto datni?</numerusform>
+            <numerusform>Vai vēlaties dzēst atlasītās datnes?</numerusform>
+            <numerusform>Vai vēlaties dzēst atlasītās datnes?</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../fileoperation.cpp" line="423"/>
         <source>Do you want to move the selected file(s) to trash can?</source>
         <translation>
-            <numerusform>Vai vēlaties pārvietot atlasīto failu uz miskasti?</numerusform>
-            <numerusform>Vai vēlaties pārvietot atlasītos failus uz miskasti?</numerusform>
-            <numerusform>Vai vēlaties pārvietot atlasītos failus uz miskasti?</numerusform>
+            <numerusform>Vai vēlaties pārvietot atlasīto datni uz atkritni?</numerusform>
+            <numerusform>Vai vēlaties pārvietot atlasītās datnes uz atkritni?</numerusform>
+            <numerusform>Vai vēlaties pārvietot atlasītās datnes uz atkritni?</numerusform>
         </translation>
     </message>
 </context>
@@ -820,42 +820,42 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="46"/>
         <source>Move Files</source>
-        <translation>Failu pārvietošana</translation>
+        <translation>Datņu pārvietošana</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="47"/>
         <source>Moving the following files to destination folder:</source>
-        <translation>Pārvieto šos failus uz mērķa mapi:</translation>
+        <translation>Pārvieto šīs datnes uz mērķa mapi:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="50"/>
         <source>Copy Files</source>
-        <translation>Failu kopēšana</translation>
+        <translation>Datņu kopēšana</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="51"/>
         <source>Copying the following files to destination folder:</source>
-        <translation>Kopē šos failus uz mērķa mapi:</translation>
+        <translation>Kopē šīs datnes uz mērķa mapi:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="54"/>
         <source>Trash Files</source>
-        <translation>Failu pārvietošana uz miskasti</translation>
+        <translation>Datņu pārvietošana uz atkritni</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="55"/>
         <source>Moving the following files to trash can:</source>
-        <translation>Pārvieto šos failus uz miskasti:</translation>
+        <translation>Pārvieto šīs datnes uz atkritni:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="58"/>
         <source>Delete Files</source>
-        <translation>Failu dzēšana</translation>
+        <translation>Datņu dzēšana</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="59"/>
         <source>Deleting the following files:</source>
-        <translation>Dzēš šos failus:</translation>
+        <translation>Dzēš šīs datnes:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="64"/>
@@ -865,7 +865,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="65"/>
         <source>Creating symlinks for the following files:</source>
-        <translation>Izveido simboliskās saites šiem failiem:</translation>
+        <translation>Izveido simboliskās saites šīm datnēm:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="68"/>
@@ -875,17 +875,17 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="69"/>
         <source>Changing attributes of the following files:</source>
-        <translation>Maina šo failu atribūtus:</translation>
+        <translation>Maina šo datņu atribūtus:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="74"/>
         <source>Restore Trashed Files</source>
-        <translation>Failu atjaunošana no miskastes</translation>
+        <translation>Datņu atjaunošana no atkritnes</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="75"/>
         <source>Restoring the following files from trash can:</source>
-        <translation>Atjauno šos failus no miskastes:</translation>
+        <translation>Atjauno šīs datnes no atkritnes:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="149"/>
@@ -924,7 +924,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../filepropsdialog.cpp" line="292"/>
         <source>Files of different types</source>
-        <translation>Dažādu tipu faili</translation>
+        <translation>Dažādu tipu datnes</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="315"/>
@@ -936,7 +936,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../filepropsdialog.cpp" line="333"/>
         <source>Multiple Files</source>
-        <translation>Vairāki faili</translation>
+        <translation>Vairākas datnes</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="410"/>
@@ -951,20 +951,20 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../filepropsdialog.cpp" line="457"/>
         <source>no file</source>
-        <translation>nav failu</translation>
+        <translation>nav datņu</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="459"/>
         <source>one file</source>
-        <translation>viens fails</translation>
+        <translation>viena datne</translation>
     </message>
     <message numerus="yes">
         <location filename="../filepropsdialog.cpp" line="461"/>
         <source>%Ln files</source>
         <translation>
-            <numerusform>%Ln fails</numerusform>
-            <numerusform>%Ln faili</numerusform>
-            <numerusform>%Ln failu</numerusform>
+            <numerusform>%Ln datne</numerusform>
+            <numerusform>%Ln datnes</numerusform>
+            <numerusform>%Ln datņu</numerusform>
         </translation>
     </message>
     <message>
@@ -987,7 +987,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../filepropsdialog.cpp" line="649"/>
         <source>Do you want to recursively apply these changes to all files and sub-folders?</source>
-        <translation>Vai vēlaties rekursīvi piemērot šīs izmaiņas visiem failiem un apakšmapēm?</translation>
+        <translation>Vai vēlaties rekursīvi piemērot šīs izmaiņas visām datnēm un apakšmapēm?</translation>
     </message>
 </context>
 <context>
@@ -1018,7 +1018,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../core/filetransferjob.cpp" line="537"/>
         <source>Cannot create a link on non-native filesystem</source>
-        <translation>Failu sistēmā, kas nav vietējā, nevar izveidot saiti</translation>
+        <translation>Datņu sistēmā, kas nav vietējā, nevar izveidot saiti</translation>
     </message>
 </context>
 <context>
@@ -1026,7 +1026,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../foldermenu.cpp" line="58"/>
         <source>Empty Trash</source>
-        <translation>Iztukšot miskasti</translation>
+        <translation>Iztukšot atkritni</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="70"/>
@@ -1066,7 +1066,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../foldermenu.cpp" line="205"/>
         <source>By File Name</source>
-        <translation>Pēc faila nosaukuma</translation>
+        <translation>Pēc datnes nosaukuma</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="206"/>
@@ -1086,22 +1086,22 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../foldermenu.cpp" line="213"/>
         <source>By File Size</source>
-        <translation>Pēc faila izmēra</translation>
+        <translation>Pēc datnes izmēra</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="214"/>
         <source>By File Type</source>
-        <translation>Pēc faila tipa</translation>
+        <translation>Pēc datnes tipa</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="215"/>
         <source>By File Owner</source>
-        <translation>Pēc faila īpašnieka</translation>
+        <translation>Pēc datnes īpašnieka</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="216"/>
         <source>By File Group</source>
-        <translation>Pēc faila grupas</translation>
+        <translation>Pēc datnes grupas</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="222"/>
@@ -1139,12 +1139,12 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../foldermodel.cpp" line="310"/>
         <source>File type:</source>
-        <translation>Faila tips:</translation>
+        <translation>Datnes tips:</translation>
     </message>
     <message>
         <location filename="../foldermodel.cpp" line="315"/>
         <source>File size:</source>
-        <translation>Faila izmērs:</translation>
+        <translation>Datnes izmērs:</translation>
     </message>
     <message>
         <location filename="../foldermodel.cpp" line="319"/>
@@ -1304,7 +1304,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../placesmodel.cpp" line="227"/>
         <source>Trash</source>
-        <translation>Miskaste</translation>
+        <translation>Atkritne</translation>
     </message>
 </context>
 <context>
@@ -1322,7 +1322,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../placesview.cpp" line="583"/>
         <source>Empty Trash</source>
-        <translation>Iztukšot miskasti</translation>
+        <translation>Iztukšot atkritni</translation>
     </message>
     <message>
         <location filename="../placesview.cpp" line="603"/>
@@ -1410,7 +1410,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../renamedialog.cpp" line="116"/>
         <source>&lt;p&gt;&lt;b&gt;The file cannot overwrite itself.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please select another name.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Failu nevar pārrakstīt ar to pašu failu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Lūdzu, izvēlieties citu nosaukumu.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Datni nevar pārrakstīt ar to pašu datni.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Lūdzu, izvēlieties citu nosaukumu.&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1431,7 +1431,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../core/untrashjob.cpp" line="35"/>
         <source>Cannot untrash file &apos;%s&apos;: original path not known</source>
-        <translation>Neizdevās atjaunot failu „%s” no miskastes: sākotnējais ceļš nav zināms</translation>
+        <translation>Neizdevās atjaunot datni „%s” no atkritnes: sākotnējais ceļš nav zināms</translation>
     </message>
 </context>
 <context>
@@ -1492,7 +1492,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../utilities.cpp" line="170"/>
         <source>Rename File</source>
-        <translation>Pārdēvēt failu</translation>
+        <translation>Pārdēvēt datni</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="171"/>
@@ -1516,17 +1516,17 @@ Mainīts: %2</translation>
     <message>
         <location filename="../utilities.cpp" line="231"/>
         <source>Create File</source>
-        <translation>Izveidot failu</translation>
+        <translation>Izveidot datni</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="235"/>
         <source>Please enter a new file name:</source>
-        <translation>Lūdzu, ievadiet jaunā faila nosaukumu:</translation>
+        <translation>Lūdzu, ievadiet jaunās datnes nosaukumu:</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="236"/>
         <source>New file</source>
-        <translation>Jauns fails</translation>
+        <translation>Jauna datne</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="240"/>
@@ -1556,7 +1556,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="319"/>
         <source>Invalid desktop entry file: &apos;%1&apos;</source>
-        <translation>Nederīgs darbvirsmas ieraksta fails: „%1”</translation>
+        <translation>Nederīga darbvirsmas ieraksta datne: „%1”</translation>
     </message>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="355"/>
@@ -1585,27 +1585,27 @@ Mainīts: %2</translation>
     <message>
         <location filename="../rename-dialog.ui" line="14"/>
         <source>Confirm to replace files</source>
-        <translation>Failu aizstāšanas apstiprinājums</translation>
+        <translation>Datņu aizstāšanas apstiprinājums</translation>
     </message>
     <message>
         <location filename="../rename-dialog.ui" line="35"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;There is already a file with the same name in this location.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Do you want to replace the existing file?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Šajā vietā jau ir fails ar tādu pašu nosaukumu.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Vai vēlaties aizstāt esošo failu?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Šajā vietā jau ir datne ar tādu pašu nosaukumu.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Vai vēlaties aizstāt esošo datni?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../rename-dialog.ui" line="76"/>
         <source>with the following file?</source>
-        <translation>ar šo failu?</translation>
+        <translation>ar šo datni?</translation>
     </message>
     <message>
         <location filename="../rename-dialog.ui" line="122"/>
         <source>&amp;File name:</source>
-        <translation>&amp;Faila nosaukums:</translation>
+        <translation>&amp;Datnes nosaukums:</translation>
     </message>
     <message>
         <location filename="../rename-dialog.ui" line="137"/>
         <source>Apply this option to all existing files</source>
-        <translation>Lietot šo izvēli visiem esošajiem failiem</translation>
+        <translation>Lietot šo izvēli visām esošajām datnēm</translation>
     </message>
 </context>
 <context>
@@ -1613,7 +1613,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../filesearch.ui" line="14"/>
         <source>Search Files</source>
-        <translation>Meklēt failus</translation>
+        <translation>Meklēt datnes</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="29"/>
@@ -1623,7 +1623,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../filesearch.ui" line="35"/>
         <source>File Name Patterns:</source>
-        <translation>Failu nosaukumu šabloni:</translation>
+        <translation>Datņu nosaukumu šabloni:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="44"/>
@@ -1653,37 +1653,37 @@ Mainīts: %2</translation>
     <message>
         <location filename="../filesearch.ui" line="132"/>
         <source>Search for hidden files</source>
-        <translation>Meklēt slēptos failus</translation>
+        <translation>Meklēt slēptās datnes</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="143"/>
         <source>File Type</source>
-        <translation>Faila tips</translation>
+        <translation>Datnes tips</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="149"/>
         <source>Only search for files of following types:</source>
-        <translation>Meklēt tikai šāda tipa failus:</translation>
+        <translation>Meklēt tikai šāda tipa datnes:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="155"/>
         <source>Text files</source>
-        <translation>Teksta faili</translation>
+        <translation>Teksta datnes</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="162"/>
         <source>Image files</source>
-        <translation>Attēlu faili</translation>
+        <translation>Attēlu datnes</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="169"/>
         <source>Audio files</source>
-        <translation>Audio faili</translation>
+        <translation>Audio datnes</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="176"/>
         <source>Video files</source>
-        <translation>Video faili</translation>
+        <translation>Video datnes</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="183"/>
@@ -1703,7 +1703,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../filesearch.ui" line="220"/>
         <source>File contains:</source>
-        <translation>Fails satur:</translation>
+        <translation>Datne satur:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="240"/>
@@ -1718,7 +1718,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../filesearch.ui" line="273"/>
         <source>File Size:</source>
-        <translation>Faila izmērs:</translation>
+        <translation>Datnes izmērs:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="281"/>
