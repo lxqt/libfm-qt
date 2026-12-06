@@ -47,6 +47,9 @@ void FileTransferJob::setDestDirPath(const FilePath& destDirPath) {
                 auto path = FilePath::fromDisplayName(parseName);
                 fullBasename = path.baseName();
             }
+            if(!fullBasename) {
+                continue;
+            }
             char* basename = fullBasename.get();
             char* dname = nullptr;
             // if we drop URI query onto native filesystem, omit query part
