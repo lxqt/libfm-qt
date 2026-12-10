@@ -149,7 +149,24 @@ bool changeFileName(const Fm::FilePath& filePath, const QString& newName, QWidge
                                             newName.toLocal8Bit().constData(),
                                             nullptr, /* make this cancellable later. */
                                             &err)};
-    if(gfile == nullptr) {
+    if(gfile == nullptr && showMessage
+       && err.domain() == G_IO_ERROR && err.code() == G_IO_ERROR_EXISTS) {
+        // offer to replace the existing file
+        QWidget* win = parent ? parent->window() : nullptr;
+        if(QMessageBox::warning(win, QObject::tr("File Exists"),
+                                QObject::tr("\"%1\" already exists. Do you want to overwrite it?").arg(newName),
+                                QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) {
+            return false;
+        }
+        err.reset();
+        auto dest = filePath.parent().child(newName.toLocal8Bit().constData());
+        if(!g_file_move(filePath.gfile().get(), dest.gfile().get(), G_FILE_COPY_OVERWRITE,
+                        nullptr, nullptr, nullptr, &err)) {
+            QMessageBox::critical(win, QObject::tr("Error"), err.message());
+            return false;
+        }
+    }
+    else if(gfile == nullptr) {
         if (showMessage) {
             QMessageBox::critical(parent ? parent->window() : nullptr, QObject::tr("Error"), err.message());
         }
