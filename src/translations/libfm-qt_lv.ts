@@ -150,7 +150,7 @@
     <message>
         <location filename="../file-operation-dialog.ui" line="42"/>
         <source>Destination:</source>
-        <translation>Mērķis:</translation>
+        <translation>Galamērķis:</translation>
     </message>
     <message>
         <location filename="../file-operation-dialog.ui" line="65"/>
@@ -722,7 +722,7 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <location filename="../filemenu.cpp" line="289"/>
         <source>Mount</source>
-        <translation>Montēt</translation>
+        <translation>Piemontēt</translation>
     </message>
     <message>
         <location filename="../filemenu.cpp" line="303"/>
@@ -825,7 +825,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="47"/>
         <source>Moving the following files to destination folder:</source>
-        <translation>Pārvieto šīs datnes uz mērķa mapi:</translation>
+        <translation>Pārvieto šīs datnes uz galamērķa mapi:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="50"/>
@@ -835,7 +835,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="51"/>
         <source>Copying the following files to destination folder:</source>
-        <translation>Kopē šīs datnes uz mērķa mapi:</translation>
+        <translation>Kopē šīs datnes uz galamērķa mapi:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="54"/>
@@ -1359,7 +1359,7 @@ Vai vēlaties tos dzēst?</translation>
     <message>
         <location filename="../placesview.cpp" line="650"/>
         <source>Mount</source>
-        <translation>Montēt</translation>
+        <translation>Piemontēt</translation>
     </message>
     <message>
         <location filename="../placesview.cpp" line="656"/>
@@ -1439,7 +1439,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../mount-operation-password.ui" line="20"/>
         <source>Mount</source>
-        <translation>Montēt</translation>
+        <translation>Piemontēt</translation>
     </message>
     <message>
         <location filename="../mount-operation-password.ui" line="48"/>
@@ -1551,7 +1551,7 @@ Mainīts: %2</translation>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="41"/>
         <source>The path is not mounted.</source>
-        <translation>Ceļš nav montēts.</translation>
+        <translation>Ceļš nav piemontēts.</translation>
     </message>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="319"/>
