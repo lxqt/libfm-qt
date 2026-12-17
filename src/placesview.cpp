@@ -26,6 +26,7 @@
 #include "dndactionmenu.h"
 #include "utilities.h"
 #include <QMenu>
+#include <QSettings>
 #include <QContextMenuEvent>
 #include <QHeaderView>
 #include <QDebug>
@@ -35,6 +36,54 @@
 #include "folderitemdelegate.h"
 
 namespace Fm {
+
+namespace {
+
+// Stable keys follow the source model, independently of translated labels.
+const QStringList sections = {QStringLiteral("places"), QStringLiteral("devices"), QStringLiteral("bookmarks")};
+
+class SectionProxy final : public PlacesProxyModel {
+public:
+    SectionProxy() {
+        QSettings settings(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("lxqt"), QStringLiteral("libfm-qt"));
+        const auto saved = settings.value(QStringLiteral("PlacesView/Order")).toStringList();
+        for(const auto& key : saved + sections) {
+            if(sections.contains(key) && !order.contains(key)) {
+                order.append(key);
+            }
+        }
+        hidden = settings.value(QStringLiteral("PlacesView/Hidden")).toStringList();
+        sort(0);
+    }
+
+    void apply() {
+        QSettings settings(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("lxqt"), QStringLiteral("libfm-qt"));
+        settings.setValue(QStringLiteral("PlacesView/Order"), order);
+        settings.setValue(QStringLiteral("PlacesView/Hidden"), hidden);
+        invalidate();
+    }
+
+    QStringList order;
+    QStringList hidden;
+
+protected:
+    bool filterAcceptsRow(int row, const QModelIndex& parent) const override {
+        if(!parent.isValid() && hidden.contains(sections.value(row))) {
+            return false;
+        }
+        return PlacesProxyModel::filterAcceptsRow(row, parent);
+    }
+
+    bool lessThan(const QModelIndex& left, const QModelIndex& right) const override {
+        // Preserve the model's order within each section.
+        if(left.parent().isValid()) {
+            return left.row() < right.row();
+        }
+        return order.indexOf(sections.value(left.row())) < order.indexOf(sections.value(right.row()));
+    }
+};
+
+} // namespace
 
 std::shared_ptr<PlacesProxyModel> PlacesView::proxyModel_;
 
@@ -150,12 +199,16 @@ PlacesView::PlacesView(QWidget* parent):
 
     model_ = PlacesModel::globalInstance();
     if(!proxyModel_) {
-        proxyModel_ = std::make_shared<PlacesProxyModel>();
+        proxyModel_ = std::make_shared<SectionProxy>();
     }
     if(!proxyModel_->sourceModel()) { // all places-views may have been closed
         proxyModel_->setSourceModel(model_.get());
     }
     setModel(proxyModel_.get());
+    connect(proxyModel_.get(), &QAbstractItemModel::layoutChanged, this, [this]() {
+        expandAll();
+        spanFirstColumn();
+    });
 
     // these 2 connections are needed to update filtering
     connect(model_.get(), &QAbstractItemModel::rowsInserted, this, [this](const QModelIndex&, int, int) {
@@ -198,9 +251,9 @@ PlacesView::~PlacesView() {
 
 void PlacesView::spanFirstColumn() {
     // FIXME: is there any better way to make the first column span the whole row?
-    setFirstColumnSpanned(0, QModelIndex(), true); // places root
-    setFirstColumnSpanned(1, QModelIndex(), true); // devices root
-    setFirstColumnSpanned(2, QModelIndex(), true); // bookmarks root
+    for(int row = 0; row < proxyModel_->rowCount(); ++row) {
+        setFirstColumnSpanned(row, QModelIndex(), true);
+    }
     // NOTE: The first column of the devices children shouldn't be spanned
     // because the second column contains eject buttons.
     QModelIndex indx = proxyModel_->mapFromSource(model_->placesRoot->index());
@@ -542,6 +595,59 @@ void PlacesView::onEjectVolume() {
 
 void PlacesView::contextMenuEvent(QContextMenuEvent* event) {
     QModelIndex index = indexAt(event->pos());
+    // Keep the menu accessible on empty space even if all sections are hidden.
+    if(!index.parent().isValid()) {
+        auto* menu = new QMenu(this);
+        auto* proxy = static_cast<SectionProxy*>(proxyModel_.get());
+        for(const auto& key : proxy->order) {
+            const int row = sections.indexOf(key);
+            auto* action = menu->addAction(model_->index(row, 0).data().toString());
+            action->setCheckable(true);
+            action->setChecked(!proxy->hidden.contains(key));
+            connect(action, &QAction::triggered, this, [proxy, key](bool visible) {
+                proxy->hidden.removeAll(key);
+                if(!visible) {
+                    proxy->hidden.append(key);
+                }
+                proxy->apply();
+            });
+        }
+        if(proxy->hasHidden()) {
+            menu->addSeparator();
+            auto* action = menu->addAction(tr("Show All Entries"));
+            action->setCheckable(true);
+            action->setChecked(proxy->isShowingAll());
+            connect(action, &QAction::triggered, this, &PlacesView::showAll);
+        }
+        if(index.isValid()) {
+            const auto key = sections.value(proxy->mapToSource(index).row());
+            menu->addSeparator();
+            auto addMove = [this, menu, proxy, key](const QString& label, int offset) {
+                auto* action = menu->addAction(label);
+                const int target = proxy->order.indexOf(key) + offset;
+                action->setEnabled(target >= 0 && target < proxy->order.size());
+                connect(action, &QAction::triggered, this, [proxy, key, offset]() {
+                    const int from = proxy->order.indexOf(key);
+                    const int to = from + offset;
+                    if(from >= 0 && to >= 0 && to < proxy->order.size()) {
+                        proxy->order.move(from, to);
+                        proxy->apply();
+                    }
+                });
+            };
+            addMove(tr("Move Section Up"), -1);
+            addMove(tr("Move Section Down"), 1);
+        }
+        menu->addSeparator();
+        connect(menu->addAction(tr("Reset Section Layout")), &QAction::triggered, this, [proxy]() {
+            proxy->order = sections;
+            proxy->hidden.clear();
+            proxy->apply();
+        });
+        connect(menu, &QMenu::aboutToHide, menu, &QMenu::deleteLater);
+        menu->popup(event->globalPos());
+        return;
+    }
     if(index.isValid()) {
         if(index.column() != 0) { // the real item is at column 0
             index = index.sibling(index.row(), 0);
