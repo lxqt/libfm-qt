@@ -160,7 +160,7 @@
     <message>
         <location filename="../file-operation-dialog.ui" line="78"/>
         <source>Preparing...</source>
-        <translation>S&apos;està preparant...</translation>
+        <translation>Es prepara...</translation>
     </message>
     <message>
         <location filename="../file-operation-dialog.ui" line="85"/>
@@ -389,7 +389,7 @@
     <message>
         <location filename="../dirtreemodelitem.cpp" line="84"/>
         <source>Loading...</source>
-        <translation>S&apos;està carregant...</translation>
+        <translation>Es carrega...</translation>
     </message>
     <message>
         <location filename="../dirtreemodelitem.cpp" line="267"/>
@@ -822,7 +822,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="47"/>
         <source>Moving the following files to destination folder:</source>
-        <translation>S&apos;estan movent els següents fitxers a la carpeta de destinació:</translation>
+        <translation>Es mouen els fitxers següents a la carpeta de destinació:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="50"/>
@@ -832,7 +832,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="51"/>
         <source>Copying the following files to destination folder:</source>
-        <translation>S&apos;estan copiant els següents fitxers a la carpeta de destinació:</translation>
+        <translation>Es copien els fitxers següents a la carpeta de destinació:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="54"/>
@@ -842,7 +842,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="55"/>
         <source>Moving the following files to trash can:</source>
-        <translation>S&apos;estan movent els següents fitxers a la paperera:</translation>
+        <translation>Es mouen els fitxers següents a la paperera:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="58"/>
@@ -852,7 +852,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="59"/>
         <source>Deleting the following files:</source>
-        <translation>S&apos;estan suprimint els següents fitxers:</translation>
+        <translation>Se suprimeixen els fitxers següents:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="64"/>
@@ -862,7 +862,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="65"/>
         <source>Creating symlinks for the following files:</source>
-        <translation>S&apos;estan creant els enllaços simbòlics per als següents fitxers:</translation>
+        <translation>Es creen els enllaços simbòlics per als fitxers següents:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="68"/>
@@ -872,7 +872,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="69"/>
         <source>Changing attributes of the following files:</source>
-        <translation>S&apos;estan canviant els atributs per als següents fitxers:</translation>
+        <translation>Es canvien els atributs per als fitxers següents:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="74"/>
@@ -882,7 +882,7 @@ En lloc seu, voleu suprimir-los?</translation>
     <message>
         <location filename="../fileoperationdialog.cpp" line="75"/>
         <source>Restoring the following files from trash can:</source>
-        <translation>S&apos;estan restaurant els següents fitxers de la paperera:</translation>
+        <translation>Es restauren els fitxers següents de la paperera:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="149"/>
