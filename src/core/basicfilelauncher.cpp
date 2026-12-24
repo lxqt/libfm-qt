@@ -149,8 +149,9 @@ bool BasicFileLauncher::launchFiles(const FileInfoList& fileInfos, GAppLaunchCon
 bool BasicFileLauncher::launchPaths(FilePathList paths, GAppLaunchContext* ctx) {
     // FIXME: blocking with an event loop is not a good design :-(
     QEventLoop eventLoop;
+    FileInfoList files;
     auto job = new FileInfoJob{paths};
-    job->setAutoDelete(false);  // do not automatically delete the job since we want its results later.
+    job->setAutoDelete(true);
 
     GObjectPtr<GAppLaunchContext> ctxPtr{ctx};
 
@@ -164,11 +165,11 @@ bool BasicFileLauncher::launchPaths(FilePathList paths, GAppLaunchContext* ctx) 
         }
     }, Qt::BlockingQueuedConnection);  // BlockingQueuedConnection is required here to pause the job and wait for user response
 
-    QObject::connect(job, &FileInfoJob::finished,
-            [&eventLoop]() {
-        // exit the event loop when the job is done
+    // Keep the results, not the job, while launching files.
+    QObject::connect(job, &FileInfoJob::finished, &eventLoop, [&]() {
+        files = job->files();
         eventLoop.exit();
-    });
+    }, Qt::BlockingQueuedConnection);
 
     // run the job in another thread to not block the UI
     job->runAsync();
@@ -176,10 +177,7 @@ bool BasicFileLauncher::launchPaths(FilePathList paths, GAppLaunchContext* ctx) 
     // blocking until the job is done with a event loop
     eventLoop.exec();
 
-    // launch the file info
-    launchFiles(job->files(), ctx);
-
-    delete job;
+    launchFiles(files, ctx);
     return false;
 }
 

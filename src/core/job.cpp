@@ -17,10 +17,11 @@ Job::~Job() {
 
 void Job::runAsync(QThread::Priority priority) {
     auto thread = new JobThread(this);
-    connect(thread, &QThread::finished, thread, &QThread::deleteLater);
     if(autoDelete()) {
-        connect(this, &Job::finished, this, &Job::deleteLater);
+        // Keep the job alive until its finished() signal has returned.
+        connect(thread, &QThread::finished, this, &Job::deleteLater);
     }
+    connect(thread, &QThread::finished, thread, &QThread::deleteLater);
     thread->start(priority);
 }
 
