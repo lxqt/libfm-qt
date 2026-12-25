@@ -31,6 +31,12 @@ public:
         return emit_files_found;
     }
 
+    void setCustomDirIcons(bool customDirIcons);
+
+    bool getCustomDirIcons() const {
+        return custom_dir_icons;
+    }
+
     FilePath dirPath() const {
         std::lock_guard<std::mutex> lock{mutex_};
         return dir_path;
@@ -55,6 +61,7 @@ private:
     std::shared_ptr<const FileInfo> dir_fi;
     FileInfoList files_;
     bool emit_files_found;
+    bool custom_dir_icons;
     // guint delay_add_files_handler;
     // GSList* files_to_add;
 };

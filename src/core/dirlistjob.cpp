@@ -7,11 +7,15 @@
 namespace Fm {
 
 DirListJob::DirListJob(const FilePath& path, Flags _flags):
-    dir_path{path}, flags{_flags}, emit_files_found{false} {
+    dir_path{path}, flags{_flags}, emit_files_found{false}, custom_dir_icons{true} {
 }
 
 void DirListJob::setIncremental(bool set) {
     emit_files_found = set;
+}
+
+void DirListJob::setCustomDirIcons(bool customDirIcons) {
+    custom_dir_icons = customDirIcons;
 }
 
 void DirListJob::exec() {
@@ -132,6 +136,12 @@ _retry:
                 }
                 fi = fm_file_info_new_from_g_file_data(child, inf, sub);
 #endif
+                if(!custom_dir_icons && g_file_info_get_file_type(inf.get()) == G_FILE_TYPE_DIRECTORY) {
+                    // "filesystem::use-preview" is checked by FileInfo to set custom folder icon
+                    g_file_info_set_attribute_uint32(inf.get(),
+                                                     G_FILE_ATTRIBUTE_FILESYSTEM_USE_PREVIEW,
+                                                     G_FILESYSTEM_PREVIEW_TYPE_NEVER);
+                }
                 auto fileInfo = std::make_shared<FileInfo>(inf, FilePath(), realParentPath);
                 if(emit_files_found) {
                     incrementalBatch.push_back(fileInfo);

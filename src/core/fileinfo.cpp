@@ -17,6 +17,7 @@ const char defaultGFileInfoQueryAttribs[] = "standard::*,"
                                             "mountable::can-mount,"
                                             "mountable::can-unmount,"
                                             "mountable::can-eject,"
+                                            "filesystem::use-preview,"
                                             METADATA_TRUST;
 
 FileInfo::FileInfo() {
@@ -248,24 +249,31 @@ _file_is_symlink:
     }
 
     /* if there is a custom folder icon, use it */
-    if(isNative() && type == G_FILE_TYPE_DIRECTORY) {
-        auto local_path = path().localPath();
-        auto dot_dir = CStrPtr{g_build_filename(local_path.get(), ".directory", nullptr)};
-        if(g_file_test(dot_dir.get(), G_FILE_TEST_IS_REGULAR)) {
-            GKeyFile* kf = g_key_file_new();
-            if(g_key_file_load_from_file(kf, dot_dir.get(), G_KEY_FILE_NONE, nullptr)) {
-                CStrPtr icon_name{g_key_file_get_string(kf, "Desktop Entry", "Icon", nullptr)};
-                if(icon_name) {
-                    // also allow relative icon paths
-                    auto dot_icon = IconInfo::fromName(g_strstr_len(icon_name.get(), -1, G_DIR_SEPARATOR_S)
-                                    ? path().relativePath(icon_name.get()).toString().get()
-                                    : icon_name.get());
-                    if(dot_icon && dot_icon->isValid()) {
-                        icon_ = dot_icon;
+    if(isNative() && !isRemote_ && type == G_FILE_TYPE_DIRECTORY) {
+        bool customFolderIcon = true;
+        if(g_file_info_has_attribute(inf.get(), G_FILE_ATTRIBUTE_FILESYSTEM_USE_PREVIEW)) {
+            customFolderIcon = (g_file_info_get_attribute_uint32(inf.get(), G_FILE_ATTRIBUTE_FILESYSTEM_USE_PREVIEW)
+                                != G_FILESYSTEM_PREVIEW_TYPE_NEVER);
+        }
+        if(customFolderIcon) {
+            auto local_path = path().localPath();
+            auto dot_dir = CStrPtr{g_build_filename(local_path.get(), ".directory", nullptr)};
+            if(g_file_test(dot_dir.get(), G_FILE_TEST_IS_REGULAR)) {
+                GKeyFile* kf = g_key_file_new();
+                if(g_key_file_load_from_file(kf, dot_dir.get(), G_KEY_FILE_NONE, nullptr)) {
+                    CStrPtr icon_name{g_key_file_get_string(kf, "Desktop Entry", "Icon", nullptr)};
+                    if(icon_name) {
+                        // also allow relative icon paths
+                        auto dot_icon = IconInfo::fromName(g_strstr_len(icon_name.get(), -1, G_DIR_SEPARATOR_S)
+                                        ? path().relativePath(icon_name.get()).toString().get()
+                                        : icon_name.get());
+                        if(dot_icon && dot_icon->isValid()) {
+                            icon_ = dot_icon;
+                        }
                     }
                 }
+                g_key_file_free(kf);
             }
-            g_key_file_free(kf);
         }
      }
 

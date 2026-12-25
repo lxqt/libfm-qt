@@ -54,7 +54,7 @@ public:
 
     ~Folder() override;
 
-    static std::shared_ptr<Folder> fromPath(const FilePath& path, bool incremental = false);
+    static std::shared_ptr<Folder> fromPath(const FilePath& path, bool incremental = false, bool customDirIcons = true);
 
     static std::shared_ptr<Folder> findByPath(const FilePath& path);
 
@@ -73,6 +73,10 @@ public:
     bool isIncremental() const;
 
     void setIncremental(bool incremental);
+
+    bool getCustomDirIcons() const;
+
+    void setCustomDirIcons(bool customDirIcons);
 
     bool isValid() const;
 
@@ -180,6 +184,7 @@ private:
     bool filesystem_info_pending;
 
     bool wants_incremental;
+    bool custom_dir_icons;
     bool stop_emission; /* don't set it 1 bit to not lock other bits */
 
     // NOTE: Here, FileInfo::path().baseName().get() should be used as the key value, not FileInfo::name(),

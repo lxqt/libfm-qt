@@ -6,7 +6,6 @@
 #include <QCoreApplication>
 #include <QWindow>
 #include <QDebug>
-#include <QSettings>
 #include <QtGlobal>
 
 #include <memory>
@@ -24,9 +23,18 @@ inline static FolderModel::ColumnId sortColumnFromString(const QString str);
 inline static const QString sortOrderToString(Qt::SortOrder order);
 inline static Qt::SortOrder sortOrderFromString(const QString str);
 
-FileDialogHelper::FileDialogHelper() {
+FileDialogHelper::FileDialogHelper() :
+    settings_{QSettings::UserScope, "lxqt"_L1, "filedialog"_L1} {
+    // Since checking for custom folder icons depends on showing of thumbnails, first
+    // check the latter; otherwise, it will be too late for not searching for the dot
+    // files inside sub-folders, especially when the folder is remote and native but
+    // not recognized as a remote directory (like Google drive).
+    settings_.beginGroup ("View"_L1);
+    bool showThumbnails = settings_.value("ShowThumbnails"_L1, true).toBool();
+    settings_.endGroup();
+
     // can only be used after libfm-qt initialization
-    dlg_ = std::unique_ptr<Fm::FileDialog>(new Fm::FileDialog());
+    dlg_ = std::unique_ptr<Fm::FileDialog>(new Fm::FileDialog(nullptr, FilePath::homeDir(), showThumbnails));
     connect(dlg_.get(), &Fm::FileDialog::accepted, [this]() {
         saveSettings();
         accept();
@@ -298,111 +306,109 @@ static Qt::SortOrder sortOrderFromString(const QString str) {
 }
 
 void FileDialogHelper::loadSettings() {
-    QSettings settings(QSettings::UserScope, "lxqt"_L1, "filedialog"_L1);
-    settings.beginGroup ("Sizes"_L1);
-    dlg_->resize(settings.value("WindowSize"_L1, QSize(700, 500)).toSize());
-    dlg_->setSplitterPos(settings.value("SplitterPos"_L1, 200).toInt());
-    settings.endGroup();
+    settings_.beginGroup ("Sizes"_L1);
+    dlg_->resize(settings_.value("WindowSize"_L1, QSize(700, 500)).toSize());
+    dlg_->setSplitterPos(settings_.value("SplitterPos"_L1, 200).toInt());
+    settings_.endGroup();
 
-    settings.beginGroup ("View"_L1);
-    dlg_->setViewMode(viewModeFromString(settings.value("Mode"_L1, "Detailed"_L1).toString()));
-    dlg_->sort(sortColumnFromString(settings.value("SortColumn"_L1).toString()), sortOrderFromString(settings.value("SortOrder"_L1).toString()));
-    dlg_->setSortFolderFirst(settings.value("SortFolderFirst"_L1, true).toBool());
-    dlg_->setSortHiddenLast(settings.value("SortHiddenLast"_L1, false).toBool());
-    dlg_->setSortCaseSensitive(settings.value("SortCaseSensitive"_L1, false).toBool());
-    dlg_->setShowHidden(settings.value("ShowHidden"_L1, false).toBool());
+    settings_.beginGroup ("View"_L1);
+    dlg_->setViewMode(viewModeFromString(settings_.value("Mode"_L1, "Detailed"_L1).toString()));
+    dlg_->sort(sortColumnFromString(settings_.value("SortColumn"_L1).toString()), sortOrderFromString(settings_.value("SortOrder"_L1).toString()));
+    dlg_->setSortFolderFirst(settings_.value("SortFolderFirst"_L1, true).toBool());
+    dlg_->setSortHiddenLast(settings_.value("SortHiddenLast"_L1, false).toBool());
+    dlg_->setSortCaseSensitive(settings_.value("SortCaseSensitive"_L1, false).toBool());
+    dlg_->setShowHidden(settings_.value("ShowHidden"_L1, false).toBool());
 
-    dlg_->setShowThumbnails(settings.value("ShowThumbnails"_L1, true).toBool());
-    dlg_->setNoItemTooltip(settings.value("NoItemTooltip"_L1, false).toBool());
-    dlg_->setScrollPerPixel(settings.value("ScrollPerPixel"_L1, true).toBool());
+    dlg_->setShowThumbnails(settings_.value("ShowThumbnails"_L1, true).toBool());
+    dlg_->setNoItemTooltip(settings_.value("NoItemTooltip"_L1, false).toBool());
+    dlg_->setScrollPerPixel(settings_.value("ScrollPerPixel"_L1, true).toBool());
 
-    dlg_->setBigIconSize(settings.value("BigIconSize"_L1, 48).toInt());
-    dlg_->setSmallIconSize(settings.value("SmallIconSize"_L1, 24).toInt());
-    dlg_->setThumbnailIconSize(settings.value("ThumbnailIconSize"_L1, 128).toInt());
+    dlg_->setBigIconSize(settings_.value("BigIconSize"_L1, 48).toInt());
+    dlg_->setSmallIconSize(settings_.value("SmallIconSize"_L1, 24).toInt());
+    dlg_->setThumbnailIconSize(settings_.value("ThumbnailIconSize"_L1, 128).toInt());
 
-    const QList<QVariant> hiddenColumns = settings.value("HiddenColumns"_L1).toList();
+    const QList<QVariant> hiddenColumns = settings_.value("HiddenColumns"_L1).toList();
     QList<int> l;
     for(auto width : hiddenColumns) {
         l << width.toInt();
     }
     dlg_->setHiddenColumns(l);
-    settings.endGroup();
+    settings_.endGroup();
 
-    settings.beginGroup("Places"_L1);
-    QStringList hiddenPlacesList = settings.value("HiddenPlaces"_L1).toStringList();
+    settings_.beginGroup("Places"_L1);
+    QStringList hiddenPlacesList = settings_.value("HiddenPlaces"_L1).toStringList();
     QSet<QString> hiddenPlacesSet = QSet<QString>(hiddenPlacesList.begin(), hiddenPlacesList.end());
     dlg_->setHiddenPlaces(hiddenPlacesSet);
-    settings.endGroup();
+    settings_.endGroup();
 }
 
-// This also prevents redundant writings whenever a file dialog is closed without a change in its settings.
+// This also prevents redundant writings whenever a file dialog is closed without a change in its settings_.
 void FileDialogHelper::saveSettings() {
-    QSettings settings(QSettings::UserScope, "lxqt"_L1, "filedialog"_L1);
-    settings.beginGroup ("Sizes"_L1);
+    settings_.beginGroup ("Sizes"_L1);
     QSize windowSize = dlg_->size();
-    if(settings.value("WindowSize"_L1) != windowSize) { // no redundant write
-        settings.setValue("WindowSize"_L1, windowSize);
+    if(settings_.value("WindowSize"_L1) != windowSize) { // no redundant write
+        settings_.setValue("WindowSize"_L1, windowSize);
     }
     int splitterPos = dlg_->splitterPos();
-    if(settings.value("SplitterPos"_L1) != splitterPos) {
-        settings.setValue("SplitterPos"_L1, splitterPos);
+    if(settings_.value("SplitterPos"_L1) != splitterPos) {
+        settings_.setValue("SplitterPos"_L1, splitterPos);
     }
-    settings.endGroup();
+    settings_.endGroup();
 
-    settings.beginGroup ("View"_L1);
+    settings_.beginGroup ("View"_L1);
     QString mode = viewModeToString(dlg_->viewMode());
-    if(settings.value("Mode"_L1) != mode) {
-        settings.setValue("Mode"_L1, mode);
+    if(settings_.value("Mode"_L1) != mode) {
+        settings_.setValue("Mode"_L1, mode);
     }
     QString sortColumn = sortColumnToString(static_cast<Fm::FolderModel::ColumnId>(dlg_->sortColumn()));
-    if(settings.value("SortColumn"_L1) != sortColumn) {
-        settings.setValue("SortColumn"_L1, sortColumn);
+    if(settings_.value("SortColumn"_L1) != sortColumn) {
+        settings_.setValue("SortColumn"_L1, sortColumn);
     }
     QString sortOrder = sortOrderToString(dlg_->sortOrder());
-    if(settings.value("SortOrder"_L1) != sortOrder) {
-        settings.setValue("SortOrder"_L1, sortOrder);
+    if(settings_.value("SortOrder"_L1) != sortOrder) {
+        settings_.setValue("SortOrder"_L1, sortOrder);
     }
     bool sortFolderFirst = dlg_->sortFolderFirst();
-    if(settings.value("SortFolderFirst"_L1).toBool() != sortFolderFirst) {
-        settings.setValue("SortFolderFirst"_L1, sortFolderFirst);
+    if(settings_.value("SortFolderFirst"_L1).toBool() != sortFolderFirst) {
+        settings_.setValue("SortFolderFirst"_L1, sortFolderFirst);
     }
     bool sortHiddenLast = dlg_->sortHiddenLast();
-    if(settings.value("SortHiddenLast"_L1).toBool() != sortHiddenLast) {
-        settings.setValue("SortHiddenLast"_L1, sortHiddenLast);
+    if(settings_.value("SortHiddenLast"_L1).toBool() != sortHiddenLast) {
+        settings_.setValue("SortHiddenLast"_L1, sortHiddenLast);
     }
     bool sortCaseSensitive = dlg_->sortCaseSensitive();
-    if(settings.value("SortCaseSensitive"_L1).toBool() != sortCaseSensitive) {
-        settings.setValue("SortCaseSensitive"_L1, sortCaseSensitive);
+    if(settings_.value("SortCaseSensitive"_L1).toBool() != sortCaseSensitive) {
+        settings_.setValue("SortCaseSensitive"_L1, sortCaseSensitive);
     }
     bool showHidden = dlg_->showHidden();
-    if(settings.value("ShowHidden"_L1).toBool() != showHidden) {
-        settings.setValue("ShowHidden"_L1, showHidden);
+    if(settings_.value("ShowHidden"_L1).toBool() != showHidden) {
+        settings_.setValue("ShowHidden"_L1, showHidden);
     }
 
     bool showThumbnails = dlg_->showThumbnails();
-    if(settings.value("ShowThumbnails"_L1).toBool() != showThumbnails) {
-        settings.setValue("ShowThumbnails"_L1, showThumbnails);
+    if(settings_.value("ShowThumbnails"_L1).toBool() != showThumbnails) {
+        settings_.setValue("ShowThumbnails"_L1, showThumbnails);
     }
     bool noItemTooltip = dlg_->noItemTooltip();
-    if(settings.value("NoItemTooltip"_L1).toBool() != noItemTooltip) {
-        settings.setValue("NoItemTooltip"_L1, noItemTooltip);
+    if(settings_.value("NoItemTooltip"_L1).toBool() != noItemTooltip) {
+        settings_.setValue("NoItemTooltip"_L1, noItemTooltip);
     }
     bool scrollPerPixel = dlg_->scrollPerPixel();
-    if(settings.value("ScrollPerPixel"_L1).toBool() != scrollPerPixel) {
-        settings.setValue("ScrollPerPixel"_L1, scrollPerPixel);
+    if(settings_.value("ScrollPerPixel"_L1).toBool() != scrollPerPixel) {
+        settings_.setValue("ScrollPerPixel"_L1, scrollPerPixel);
     }
 
     int size = dlg_->bigIconSize();
-    if(settings.value("BigIconSize"_L1).toInt() != size) {
-        settings.setValue("BigIconSize"_L1, size);
+    if(settings_.value("BigIconSize"_L1).toInt() != size) {
+        settings_.setValue("BigIconSize"_L1, size);
     }
     size = dlg_->smallIconSize();
-    if(settings.value("SmallIconSize"_L1).toInt() != size) {
-        settings.setValue("SmallIconSize"_L1, size);
+    if(settings_.value("SmallIconSize"_L1).toInt() != size) {
+        settings_.setValue("SmallIconSize"_L1, size);
     }
     size = dlg_->thumbnailIconSize();
-    if(settings.value("ThumbnailIconSize"_L1).toInt() != size) {
-        settings.setValue("ThumbnailIconSize"_L1, size);
+    if(settings_.value("ThumbnailIconSize"_L1).toInt() != size) {
+        settings_.setValue("ThumbnailIconSize"_L1, size);
     }
 
     QList<int> columns = dlg_->getHiddenColumns();
@@ -411,25 +417,25 @@ void FileDialogHelper::saveSettings() {
     for(int i = 0; i < columns.size(); ++i) {
         hiddenColumns << QVariant(columns.at(i));
     }
-    if(settings.value("HiddenColumns"_L1).toList() != hiddenColumns) {
-        settings.setValue("HiddenColumns"_L1, hiddenColumns);
+    if(settings_.value("HiddenColumns"_L1).toList() != hiddenColumns) {
+        settings_.setValue("HiddenColumns"_L1, hiddenColumns);
     }
-    settings.endGroup();
+    settings_.endGroup();
 
-    settings.beginGroup("Places"_L1);
+    settings_.beginGroup("Places"_L1);
     QSet<QString> hiddenPlaces = dlg_->getHiddenPlaces();
     if(hiddenPlaces.isEmpty()) { // don't save "@Invalid()"
-        settings.remove("HiddenPlaces"_L1);
+        settings_.remove("HiddenPlaces"_L1);
     }
     else {
-        QStringList hiddenPlacesList = settings.value("HiddenPlaces"_L1).toStringList();
+        QStringList hiddenPlacesList = settings_.value("HiddenPlaces"_L1).toStringList();
         QSet<QString> hiddenPlacesSet = QSet<QString>(hiddenPlacesList.begin(), hiddenPlacesList.end());
         if (hiddenPlaces != hiddenPlacesSet) {
             QStringList sl(hiddenPlaces.begin(), hiddenPlaces.end());
-            settings.setValue("HiddenPlaces"_L1, sl);
+            settings_.setValue("HiddenPlaces"_L1, sl);
         }
     }
-    settings.endGroup();
+    settings_.endGroup();
 }
 
 /*

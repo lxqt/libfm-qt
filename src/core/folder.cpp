@@ -45,6 +45,7 @@ Folder::Folder():
     pending_change_notify{false},
     filesystem_info_pending{false},
     wants_incremental{false},
+    custom_dir_icons{true},
     stop_emission{false}, /* don't set it 1 bit to not lock other bits */
     /* filesystem info - set in query thread, read in main */
     fs_total_size{0},
@@ -108,7 +109,7 @@ Folder::~Folder() {
 }
 
 // static
-std::shared_ptr<Folder> Folder::fromPath(const FilePath& path, bool incremental) {
+std::shared_ptr<Folder> Folder::fromPath(const FilePath& path, bool incremental, bool customDirIcons) {
     std::lock_guard<std::mutex> lock{mutex_};
     auto it = cache_.find(path);
     if(it != cache_.end()) {
@@ -122,6 +123,7 @@ std::shared_ptr<Folder> Folder::fromPath(const FilePath& path, bool incremental)
     }
     auto folder = std::make_shared<Folder>(path);
     folder->setIncremental(incremental);
+    folder->setCustomDirIcons(customDirIcons);
     folder->reload();
     cache_.emplace(path, folder);
     return folder;
@@ -153,6 +155,14 @@ bool Folder::isIncremental() const {
 
 void Folder::setIncremental(bool incremental) {
     wants_incremental = incremental;
+}
+
+bool Folder::getCustomDirIcons() const {
+    return custom_dir_icons;
+}
+
+void Folder::setCustomDirIcons(bool customDirIcons) {
+    custom_dir_icons = customDirIcons;
 }
 
 bool Folder::isValid() const {
@@ -780,6 +790,7 @@ void Folder::reallyReload() {
     dirlist_job = new DirListJob(dirPath_, defer_content_test ? DirListJob::FAST : DirListJob::DETAILED);
     dirlist_job->setAutoDelete(true);
     dirlist_job->setIncremental(wants_incremental);
+    dirlist_job->setCustomDirIcons(custom_dir_icons);
     connect(dirlist_job, &DirListJob::error, this, &Folder::error, Qt::BlockingQueuedConnection);
     connect(dirlist_job, &DirListJob::finished, this, &Folder::onDirListFinished, Qt::BlockingQueuedConnection);
     if(wants_incremental) {

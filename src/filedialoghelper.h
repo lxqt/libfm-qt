@@ -5,6 +5,8 @@
 #include <qpa/qplatformdialoghelper.h> // this private header is subject to changes
 #include <memory>
 
+#include <QSettings>
+
 namespace Fm {
 
 class FileDialog;
@@ -48,6 +50,7 @@ private:
 
 private:
     std::unique_ptr<Fm::FileDialog> dlg_;
+    QSettings settings_;
 };
 
 } // namespace Fm

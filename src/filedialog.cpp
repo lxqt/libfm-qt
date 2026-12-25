@@ -27,7 +27,7 @@ using namespace Qt::Literals::StringLiterals;
 namespace Fm {
 
 
-FileDialog::FileDialog(QWidget* parent, FilePath path) :
+FileDialog::FileDialog(QWidget* parent, FilePath path, bool showThumbnails) :
     QDialog(parent),
     ui{new Ui::FileDialog()},
     folderModel_{nullptr},
@@ -60,7 +60,7 @@ FileDialog::FileDialog(QWidget* parent, FilePath path) :
     proxyModel_ = new ProxyFolderModel();
     proxyModel_->sort(FolderModel::ColumnFileName, Qt::AscendingOrder);
     proxyModel_->setThumbnailSize(64);
-    proxyModel_->setShowThumbnails(true);
+    proxyModel_->setShowThumbnails(showThumbnails);
 
     proxyModel_->addFilter(&modelFilter_);
 
@@ -140,6 +140,10 @@ FileDialog::FileDialog(QWidget* parent, FilePath path) :
                 lambdaConnection_ = QObject::connect(folder_.get(), &Fm::Folder::finishLoading, this, [this, selFiles]() {
                     selectFilesOnReload(selFiles);
                 });
+            }
+            if(proxyModel_) {
+                // make checking for custom folder icons dependent on showing of thumbnails
+                folder_->setCustomDirIcons(proxyModel_->showThumbnails());
             }
             folder_->reload();
         }
@@ -779,7 +783,8 @@ void FileDialog::setDirectoryPath(FilePath directory, FilePath selectedPath, boo
         backAction_->setEnabled(history_.canBackward());
         forwardAction_->setEnabled(history_.canForward());
 
-        folder_ = Fm::Folder::fromPath(directoryPath_);
+        // make checking for custom folder icons dependent on showing of thumbnails
+        folder_ = Fm::Folder::fromPath(directoryPath_, false, proxyModel_->showThumbnails());
         folderModel_ = CachedFolderModel::modelFromFolder(folder_);
         proxyModel_->setSourceModel(folderModel_);
 
