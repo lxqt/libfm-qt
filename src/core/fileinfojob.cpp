@@ -25,6 +25,11 @@ void FileInfoJob::exec() {
                 false
             };
             if(inf) {
+                // as in DirListJob, skip custom folder icons if the parent folder is remote
+                if(g_file_info_get_file_type(inf.get()) == G_FILE_TYPE_DIRECTORY
+                   && path.hasParent() && isRemoteMount(path.parent())) {
+                    g_file_info_set_attribute_boolean(inf.get(), G_FILE_ATTRIBUTE_FILESYSTEM_REMOTE, TRUE);
+                }
                 auto fileInfoPtr = std::make_shared<FileInfo>(inf, path);
                 results_.push_back(fileInfoPtr);
                 Q_EMIT gotInfo(path, results_.back());

@@ -82,6 +82,8 @@ _retry:
         dir_fi = std::make_shared<FileInfo>(dir_inf, dir_path);
     }
 
+    const bool isRemote = isRemoteMount(dir_path);
+
     FileInfoList foundFiles;
     FileInfoList incrementalBatch;
     // batch size trades round-trip overhead against result latency;
@@ -132,6 +134,10 @@ _retry:
                 }
                 fi = fm_file_info_new_from_g_file_data(child, inf, sub);
 #endif
+                if(isRemote) {
+                    // GIO does not set this for children; FileInfo needs it to skip custom folder icons
+                    g_file_info_set_attribute_boolean(inf.get(), G_FILE_ATTRIBUTE_FILESYSTEM_REMOTE, TRUE);
+                }
                 auto fileInfo = std::make_shared<FileInfo>(inf, FilePath(), realParentPath);
                 if(emit_files_found) {
                     incrementalBatch.push_back(fileInfo);
