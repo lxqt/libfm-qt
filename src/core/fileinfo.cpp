@@ -248,7 +248,7 @@ _file_is_symlink:
     }
 
     /* if there is a custom folder icon, use it */
-    if(isNative() && type == G_FILE_TYPE_DIRECTORY) {
+    if(isNative() && !isRemote_ && type == G_FILE_TYPE_DIRECTORY) {
         auto local_path = path().localPath();
         auto dot_dir = CStrPtr{g_build_filename(local_path.get(), ".directory", nullptr)};
         if(g_file_test(dot_dir.get(), G_FILE_TEST_IS_REGULAR)) {
