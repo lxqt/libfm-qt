@@ -1,6 +1,7 @@
 #include "fileinfo.h"
 #include "fileinfo_p.h"
 #include <gio/gio.h>
+#include <gio/gunixmounts.h>
 
 #define METADATA_TRUST "metadata::trust"
 
@@ -18,6 +19,28 @@ const char defaultGFileInfoQueryAttribs[] = "standard::*,"
                                             "mountable::can-unmount,"
                                             "mountable::can-eject,"
                                             METADATA_TRUST;
+
+// "filesystem::remote" is not enough: GIO does not include "fuse.rclone" in it, and may report
+// it only on the first query. FUSE mounts not listed here are considered local.
+bool isRemoteMount(const FilePath& dirPath) {
+    static const char* const remoteTypes[] = {"nfs", "nfs4", "cifs", "smb", "smb2", "smb3",
+                                              "fuse.sshfs", "fuse.rclone",
+                                              "smbfs", "fusefs.sshfs", "fusefs.rclone", // FreeBSD
+                                              nullptr};
+    if(!dirPath.isNative()) {
+        return false;
+    }
+    // with ".", the target is checked if the path is a symlink
+    CStrPtr dir{g_build_filename(dirPath.localPath().get(), ".", nullptr)};
+    bool remote = false;
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS // renamed in GLib 2.84
+    if(auto mount = g_unix_mount_for(dir.get(), nullptr)) {
+        remote = g_strv_contains(remoteTypes, g_unix_mount_get_fs_type(mount));
+        g_unix_mount_free(mount);
+    }
+    G_GNUC_END_IGNORE_DEPRECATIONS
+    return remote;
+}
 
 FileInfo::FileInfo() {
     // FIXME: initialize numeric data members
