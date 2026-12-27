@@ -55,6 +55,14 @@ public:
 
     virtual ~FileInfo();
 
+    // custom folder icons are found by looking for ".directory" inside each folder,
+    // which can be slow with network mounts; a change only affects newly created instances
+    static void setCustomFolderIcons(bool value);
+
+    static bool customFolderIcons() {
+        return customFolderIcons_;
+    }
+
     bool canSetHidden() const {
         return isHiddenChangeable_;
     }
@@ -288,6 +296,8 @@ private:
     bool canMount_ : 1;  /* TRUE if can be mounted */
     bool canUnmount_ : 1; /* TRUE if can be unmounted */
     bool canEject_ : 1; /* TRUE if can be ejected */
+
+    static bool customFolderIcons_;
 };
 
 

@@ -1,5 +1,6 @@
 #include "bookmarks.h"
 #include "cstrptr.h"
+#include "fileinfo.h"
 #include <algorithm>
 #include <QTimer>
 #include <QStandardPaths>
@@ -27,7 +28,7 @@ BookmarkItem::BookmarkItem(const FilePath& path, const QString name):
     // to get folder icons directly, as is done at `FileInfo::setFromGFileInfo` and more.
     auto local_path = path.localPath();
     auto dot_dir = CStrPtr{g_build_filename(local_path.get(), ".directory", nullptr)};
-    if(g_file_test(dot_dir.get(), G_FILE_TEST_IS_REGULAR)) {
+    if(FileInfo::customFolderIcons() && g_file_test(dot_dir.get(), G_FILE_TEST_IS_REGULAR)) {
         GKeyFile* kf = g_key_file_new();
         if(g_key_file_load_from_file(kf, dot_dir.get(), G_KEY_FILE_NONE, nullptr)) {
             CStrPtr icon_name{g_key_file_get_string(kf, "Desktop Entry", "Icon", nullptr)};
