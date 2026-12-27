@@ -19,6 +19,8 @@ const char defaultGFileInfoQueryAttribs[] = "standard::*,"
                                             "mountable::can-eject,"
                                             METADATA_TRUST;
 
+bool FileInfo::customFolderIcons_ = true;
+
 FileInfo::FileInfo() {
     // FIXME: initialize numeric data members
 }
@@ -28,6 +30,10 @@ FileInfo::FileInfo(const GFileInfoPtr& inf, const FilePath& filePath, const File
 }
 
 FileInfo::~FileInfo() {
+}
+
+void FileInfo::setCustomFolderIcons(bool value) {
+    customFolderIcons_ = value;
 }
 
 void FileInfo::setFromGFileInfo(const GObjectPtr<GFileInfo>& inf, const FilePath& filePath, const FilePath& parentDirPath) {
@@ -248,7 +254,7 @@ _file_is_symlink:
     }
 
     /* if there is a custom folder icon, use it */
-    if(isNative() && !isRemote_ && type == G_FILE_TYPE_DIRECTORY) {
+    if(customFolderIcons_ && isNative() && !isRemote_ && type == G_FILE_TYPE_DIRECTORY) {
         auto local_path = path().localPath();
         auto dot_dir = CStrPtr{g_build_filename(local_path.get(), ".directory", nullptr)};
         if(g_file_test(dot_dir.get(), G_FILE_TEST_IS_REGULAR)) {
