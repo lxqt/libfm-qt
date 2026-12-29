@@ -312,6 +312,9 @@ _retry:
     if(err) {
         if(err.domain() == G_IO_ERROR && err.code() == G_IO_ERROR_EXISTS) {
             err.reset();
+            if(!new_name.isEmpty()) {
+                defaultNewName = new_name;
+            }
             goto _retry;
         }
 
