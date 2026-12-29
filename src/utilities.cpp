@@ -249,6 +249,7 @@ void createFileOrFolder(CreateFileType type, FilePath parentDir, const TemplateI
     break;
     }
 
+    bool retried = false;
 _retry:
     QString new_name;
     // ask the user to input a file name
@@ -314,6 +315,10 @@ _retry:
             err.reset();
             if(!new_name.isEmpty()) {
                 defaultNewName = new_name;
+                if(!retried) {
+                    retried = true;
+                    prompt = QObject::tr("The name exists.") + QLatin1Char(' ') + prompt;
+                }
             }
             goto _retry;
         }
