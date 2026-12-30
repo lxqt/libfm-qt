@@ -350,7 +350,7 @@
 <context>
     <name>Fm::AppChooserComboBox</name>
     <message>
-        <location filename="../appchoosercombobox.cpp" line="66"/>
+        <location filename="../appchoosercombobox.cpp" line="63"/>
         <source>Customize</source>
         <translation>Personalizza</translation>
     </message>
@@ -1007,12 +1007,12 @@ Vuoi invece eliminarli?</translation>
 <context>
     <name>Fm::FileTransferJob</name>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="486"/>
+        <location filename="../core/filetransferjob.cpp" line="489"/>
         <source>Cannot copy a directory into itself!</source>
         <translation>Una cartella non può essere copiata in se stessa!</translation>
     </message>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="537"/>
+        <location filename="../core/filetransferjob.cpp" line="540"/>
         <source>Cannot create a link on non-native filesystem</source>
         <translation>Impossibile creare un collegamento su un filesystem non nativo</translation>
     </message>
@@ -1216,12 +1216,12 @@ Vuoi invece eliminarli?</translation>
 <context>
     <name>Fm::FolderViewTreeView</name>
     <message>
-        <location filename="../folderview.cpp" line="412"/>
+        <location filename="../folderview.cpp" line="410"/>
         <source>Auto-resize columns</source>
         <translation>Larghezza colonne automatica</translation>
     </message>
     <message>
-        <location filename="../folderview.cpp" line="429"/>
+        <location filename="../folderview.cpp" line="427"/>
         <source>Visible Columns</source>
         <translation>Colonne mostrate</translation>
     </message>
@@ -1412,12 +1412,12 @@ Ultima modifica: %2</translation>
 <context>
     <name>Fm::SidePane</name>
     <message>
-        <location filename="../sidepane.cpp" line="46"/>
+        <location filename="../sidepane.cpp" line="45"/>
         <source>Lists</source>
         <translation>Risorse</translation>
     </message>
     <message>
-        <location filename="../sidepane.cpp" line="47"/>
+        <location filename="../sidepane.cpp" line="46"/>
         <source>Directory Tree</source>
         <translation>Albero delle cartelle</translation>
     </message>
@@ -1490,7 +1490,7 @@ Ultima modifica: %2</translation>
         <location filename="../filepropsdialog.cpp" line="674"/>
         <location filename="../mountoperation.cpp" line="315"/>
         <location filename="../utilities.cpp" line="154"/>
-        <location filename="../utilities.cpp" line="318"/>
+        <location filename="../utilities.cpp" line="326"/>
         <source>Error</source>
         <translation>Errore</translation>
     </message>
@@ -1533,6 +1533,11 @@ Ultima modifica: %2</translation>
         <location filename="../utilities.cpp" line="246"/>
         <source>Enter a name for the new %1:</source>
         <translation>Digita un nome per %1:</translation>
+    </message>
+    <message>
+        <location filename="../utilities.cpp" line="320"/>
+        <source>The name exists.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="231"/>

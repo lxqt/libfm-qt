@@ -354,7 +354,7 @@
 <context>
     <name>Fm::AppChooserComboBox</name>
     <message>
-        <location filename="../appchoosercombobox.cpp" line="66"/>
+        <location filename="../appchoosercombobox.cpp" line="63"/>
         <source>Customize</source>
         <translation>개별화</translation>
     </message>
@@ -1008,12 +1008,12 @@ Do you want to delete them instead?</source>
 <context>
     <name>Fm::FileTransferJob</name>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="486"/>
+        <location filename="../core/filetransferjob.cpp" line="489"/>
         <source>Cannot copy a directory into itself!</source>
         <translation>자신의 위치로 디렉터리를 복사할 수 없습니다!</translation>
     </message>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="537"/>
+        <location filename="../core/filetransferjob.cpp" line="540"/>
         <source>Cannot create a link on non-native filesystem</source>
         <translation>Non-native 파일 시스템으로 링크를 만들 수 없습니다</translation>
     </message>
@@ -1217,12 +1217,12 @@ Do you want to delete them instead?</source>
 <context>
     <name>Fm::FolderViewTreeView</name>
     <message>
-        <location filename="../folderview.cpp" line="412"/>
+        <location filename="../folderview.cpp" line="410"/>
         <source>Auto-resize columns</source>
         <translation>자동으로 열 크기 조정</translation>
     </message>
     <message>
-        <location filename="../folderview.cpp" line="429"/>
+        <location filename="../folderview.cpp" line="427"/>
         <source>Visible Columns</source>
         <translation>열 표시</translation>
     </message>
@@ -1413,12 +1413,12 @@ Modified: %2</source>
 <context>
     <name>Fm::SidePane</name>
     <message>
-        <location filename="../sidepane.cpp" line="46"/>
+        <location filename="../sidepane.cpp" line="45"/>
         <source>Lists</source>
         <translation>목록</translation>
     </message>
     <message>
-        <location filename="../sidepane.cpp" line="47"/>
+        <location filename="../sidepane.cpp" line="46"/>
         <source>Directory Tree</source>
         <translation>디렉터리 트리</translation>
     </message>
@@ -1502,7 +1502,7 @@ Modified: %2</source>
         <location filename="../filepropsdialog.cpp" line="674"/>
         <location filename="../mountoperation.cpp" line="315"/>
         <location filename="../utilities.cpp" line="154"/>
-        <location filename="../utilities.cpp" line="318"/>
+        <location filename="../utilities.cpp" line="326"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
@@ -1540,6 +1540,11 @@ Modified: %2</source>
         <location filename="../utilities.cpp" line="246"/>
         <source>Enter a name for the new %1:</source>
         <translation>새로운 %1에 대해 이름을 입력하세요:</translation>
+    </message>
+    <message>
+        <location filename="../utilities.cpp" line="320"/>
+        <source>The name exists.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="692"/>
