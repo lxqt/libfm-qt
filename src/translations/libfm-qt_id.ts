@@ -350,7 +350,7 @@
 <context>
     <name>Fm::AppChooserComboBox</name>
     <message>
-        <location filename="../appchoosercombobox.cpp" line="66"/>
+        <location filename="../appchoosercombobox.cpp" line="63"/>
         <source>Customize</source>
         <translation>Kustomisasi</translation>
     </message>
@@ -1003,12 +1003,12 @@ Apakah Anda ingin menghapusnya saja?</translation>
 <context>
     <name>Fm::FileTransferJob</name>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="486"/>
+        <location filename="../core/filetransferjob.cpp" line="489"/>
         <source>Cannot copy a directory into itself!</source>
         <translation>Tidak dapat menyalin direktori ke dalam dirinya sendiri!</translation>
     </message>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="537"/>
+        <location filename="../core/filetransferjob.cpp" line="540"/>
         <source>Cannot create a link on non-native filesystem</source>
         <translation>Tidak dapat membuat tautan pada berkas sistem non-native</translation>
     </message>
@@ -1212,12 +1212,12 @@ Apakah Anda ingin menghapusnya saja?</translation>
 <context>
     <name>Fm::FolderViewTreeView</name>
     <message>
-        <location filename="../folderview.cpp" line="412"/>
+        <location filename="../folderview.cpp" line="410"/>
         <source>Auto-resize columns</source>
         <translation>Kolom dengan ukuran yang dapat berubah secara otomatis</translation>
     </message>
     <message>
-        <location filename="../folderview.cpp" line="429"/>
+        <location filename="../folderview.cpp" line="427"/>
         <source>Visible Columns</source>
         <translation>Kolom yang terlihat</translation>
     </message>
@@ -1408,12 +1408,12 @@ Dimodifikasi: %2</translation>
 <context>
     <name>Fm::SidePane</name>
     <message>
-        <location filename="../sidepane.cpp" line="46"/>
+        <location filename="../sidepane.cpp" line="45"/>
         <source>Lists</source>
         <translation>Daftar</translation>
     </message>
     <message>
-        <location filename="../sidepane.cpp" line="47"/>
+        <location filename="../sidepane.cpp" line="46"/>
         <source>Directory Tree</source>
         <translation>Pohon Direktori</translation>
     </message>
@@ -1496,7 +1496,7 @@ Dimodifikasi: %2</translation>
         <location filename="../filepropsdialog.cpp" line="674"/>
         <location filename="../mountoperation.cpp" line="315"/>
         <location filename="../utilities.cpp" line="154"/>
-        <location filename="../utilities.cpp" line="318"/>
+        <location filename="../utilities.cpp" line="326"/>
         <source>Error</source>
         <translation>Kesalahan</translation>
     </message>
@@ -1534,6 +1534,11 @@ Dimodifikasi: %2</translation>
         <location filename="../utilities.cpp" line="246"/>
         <source>Enter a name for the new %1:</source>
         <translation>Masukkan nama untuk %1 baru:</translation>
+    </message>
+    <message>
+        <location filename="../utilities.cpp" line="320"/>
+        <source>The name exists.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="692"/>

@@ -350,7 +350,7 @@
 <context>
     <name>Fm::AppChooserComboBox</name>
     <message>
-        <location filename="../appchoosercombobox.cpp" line="66"/>
+        <location filename="../appchoosercombobox.cpp" line="63"/>
         <source>Customize</source>
         <translation>Kohanda</translation>
     </message>
@@ -1007,12 +1007,12 @@ Kas sa sooviksid neid siis kustutada?</translation>
 <context>
     <name>Fm::FileTransferJob</name>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="486"/>
+        <location filename="../core/filetransferjob.cpp" line="489"/>
         <source>Cannot copy a directory into itself!</source>
         <translation>Kausta ei saa iseendasse kopeerida!</translation>
     </message>
     <message>
-        <location filename="../core/filetransferjob.cpp" line="537"/>
+        <location filename="../core/filetransferjob.cpp" line="540"/>
         <source>Cannot create a link on non-native filesystem</source>
         <translation>Sellisesse failisüsteemi ei saa viidet teha</translation>
     </message>
@@ -1216,12 +1216,12 @@ Kas sa sooviksid neid siis kustutada?</translation>
 <context>
     <name>Fm::FolderViewTreeView</name>
     <message>
-        <location filename="../folderview.cpp" line="412"/>
+        <location filename="../folderview.cpp" line="410"/>
         <source>Auto-resize columns</source>
         <translation>Muuda veergude laiust automaatselt</translation>
     </message>
     <message>
-        <location filename="../folderview.cpp" line="429"/>
+        <location filename="../folderview.cpp" line="427"/>
         <source>Visible Columns</source>
         <translation>Nähtavad veerud</translation>
     </message>
@@ -1412,12 +1412,12 @@ Muudetud: %2</translation>
 <context>
     <name>Fm::SidePane</name>
     <message>
-        <location filename="../sidepane.cpp" line="46"/>
+        <location filename="../sidepane.cpp" line="45"/>
         <source>Lists</source>
         <translation>Loendid</translation>
     </message>
     <message>
-        <location filename="../sidepane.cpp" line="47"/>
+        <location filename="../sidepane.cpp" line="46"/>
         <source>Directory Tree</source>
         <translation>Kaustade puu</translation>
     </message>
@@ -1500,7 +1500,7 @@ Muudetud: %2</translation>
         <location filename="../filepropsdialog.cpp" line="674"/>
         <location filename="../mountoperation.cpp" line="315"/>
         <location filename="../utilities.cpp" line="154"/>
-        <location filename="../utilities.cpp" line="318"/>
+        <location filename="../utilities.cpp" line="326"/>
         <source>Error</source>
         <translation>Viga</translation>
     </message>
@@ -1538,6 +1538,11 @@ Muudetud: %2</translation>
         <location filename="../utilities.cpp" line="246"/>
         <source>Enter a name for the new %1:</source>
         <translation>Sisesta nimi uue %1 jaoks:</translation>
+    </message>
+    <message>
+        <location filename="../utilities.cpp" line="320"/>
+        <source>The name exists.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="692"/>
