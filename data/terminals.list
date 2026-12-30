@@ -91,3 +91,8 @@ desktop_id=Alacritty.desktop
 [foot]
 noclose_arg=--hold
 desktop_id=org.codeberg.dnkl.foot.desktop
+
+[witty]
+open_arg=-e
+noclose_arg=--wait-after-command -e
+desktop_id=com.witty_terminal.witty.desktop
