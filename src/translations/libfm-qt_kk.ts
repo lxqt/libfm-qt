@@ -16,7 +16,7 @@
     <message>
         <location filename="../app-chooser-dialog.ui" line="46"/>
         <source>Custom Command</source>
-        <translation>Таңдауыңызша команда</translation>
+        <translation>Пайдаланушылық команда</translation>
     </message>
     <message>
         <location filename="../app-chooser-dialog.ui" line="52"/>
@@ -37,12 +37,12 @@
 &lt;li&gt;&lt;b&gt;%u&lt;/b&gt;: Represents a single URI of the file&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;%U&lt;/b&gt;: Represents multiple URIs&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;b&gt;Бұл арнайы кодтар командалық жолда пайдаланылуы мүмкін:&lt;/b&gt;
+        <translation>&lt;b&gt;Командалық жолда мына арнайы кодтарды қолдануға болады:&lt;/b&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;b&gt;%f&lt;/b&gt;: Бір файл атауын білдіреді&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;%F&lt;/b&gt;: Бірнеше файл атауларын білдіреді&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;%u&lt;/b&gt;: Бір файл URI-ін білдіреді&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;%U&lt;/b&gt;: Бірнеше URI-ді білдіреді&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;%F&lt;/b&gt;: Бірнеше файлдың атауын білдіреді&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;%u&lt;/b&gt;: Бір файлдың URI мекенжайын білдіреді&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;%U&lt;/b&gt;: Бірнеше URI мекенжайын білдіреді&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -53,12 +53,12 @@
     <message>
         <location filename="../app-chooser-dialog.ui" line="88"/>
         <source>Execute in terminal emulator</source>
-        <translation>Терминал эмуляторында жөнелту</translation>
+        <translation>Терминал эмуляторында орындау</translation>
     </message>
     <message>
         <location filename="../app-chooser-dialog.ui" line="109"/>
         <source>Set selected application as default action of this file type</source>
-        <translation>Таңдалған қолданбаны осы файл түрінің әдепкі әрекеті ретінде орнату</translation>
+        <translation>Таңдалған қолданбаны осы файл түрі үшін әдепкі қолданба ретінде орнату</translation>
     </message>
 </context>
 <context>
@@ -81,17 +81,17 @@
     <message>
         <location filename="../edit-bookmarks.ui" line="64"/>
         <source>&amp;Add Item</source>
-        <translation>Нәрсені қ&amp;осу</translation>
+        <translation>Элемент қ&amp;осу</translation>
     </message>
     <message>
         <location filename="../edit-bookmarks.ui" line="74"/>
         <source>&amp;Remove Item</source>
-        <translation>Нәрсені өші&amp;ру</translation>
+        <translation>Элементті &amp;алып тастау</translation>
     </message>
     <message>
         <location filename="../edit-bookmarks.ui" line="20"/>
         <source>Use drag and drop to reorder the items</source>
-        <translation>Элементтер ретін өзгерту үшін сүйреп апаруды қолданыңыз</translation>
+        <translation>Ретін өзгерту үшін элементтерді сүйреп апарыңыз</translation>
     </message>
 </context>
 <context>
@@ -132,7 +132,7 @@
     <message>
         <location filename="../filedialog.ui" line="22"/>
         <source>Path:</source>
-        <translation>Орны:</translation>
+        <translation>Жолы:</translation>
     </message>
     <message>
         <location filename="../filedialog.ui" line="65"/>
@@ -150,17 +150,17 @@
     <message>
         <location filename="../file-operation-dialog.ui" line="42"/>
         <source>Destination:</source>
-        <translation>Мақсаты:</translation>
+        <translation>Мақсатты орын:</translation>
     </message>
     <message>
         <location filename="../file-operation-dialog.ui" line="65"/>
         <source>Processing:</source>
-        <translation>Өңдеу:</translation>
+        <translation>Өңделуде:</translation>
     </message>
     <message>
         <location filename="../file-operation-dialog.ui" line="78"/>
         <source>Preparing...</source>
-        <translation>Дайындау...</translation>
+        <translation>Дайындалуда...</translation>
     </message>
     <message>
         <location filename="../file-operation-dialog.ui" line="85"/>
@@ -223,22 +223,22 @@
     <message>
         <location filename="../file-props.ui" line="106"/>
         <source>Link target:</source>
-        <translation>Сілтеме нысанасы:</translation>
+        <translation>Сілтеме нысаны:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="178"/>
         <source>Open With:</source>
-        <translation>Келесі көмегімен ашу:</translation>
+        <translation>Ашатын қолданба:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="264"/>
         <source>Last accessed:</source>
-        <translation>Соңғы рет қол жеткізілген:</translation>
+        <translation>Соңғы ашылған уақыты:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="287"/>
         <source>Created:</source>
-        <translation>Жасалды:</translation>
+        <translation>Жасалған уақыты:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="310"/>
@@ -258,12 +258,12 @@
     <message>
         <location filename="../file-props.ui" line="361"/>
         <source>Clear emblem</source>
-        <translation>Эмблеманы тазалау</translation>
+        <translation>Эмблеманы алып тастау</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="397"/>
         <source>Device Usage:</source>
-        <translation>Құрылғыны қолдану:</translation>
+        <translation>Құрылғыдағы орын:</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="424"/>
@@ -303,7 +303,7 @@
     <message>
         <location filename="../file-props.ui" line="562"/>
         <source>Make the file executable</source>
-        <translation>Файлды орындалатын қылу</translation>
+        <translation>Файлды орындалатын ету</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="603"/>
@@ -329,7 +329,7 @@
     <message>
         <location filename="../file-props.ui" line="749"/>
         <source>Sticky</source>
-        <translation>Жабысқақ</translation>
+        <translation>Sticky биті</translation>
     </message>
     <message>
         <location filename="../file-props.ui" line="756"/>
@@ -360,7 +360,7 @@
     <message>
         <location filename="../appchooserdialog.cpp" line="288"/>
         <source>Select an application to open &quot;%1&quot; files</source>
-        <translation>&quot;%1&quot; файлдарын ашу үшін қолданбаны таңдаңыз</translation>
+        <translation>«%1» түріндегі файлдарды ашатын қолданбаны таңдаңыз</translation>
     </message>
 </context>
 <context>
@@ -381,7 +381,7 @@
     <message>
         <location filename="../core/dirlistjob.cpp" line="52"/>
         <source>The specified directory &apos;%1&apos; is not valid</source>
-        <translation>Көрсетілген &apos;%1&apos; бумасы жарамсыз</translation>
+        <translation>Көрсетілген «%1» бумасы жарамсыз</translation>
     </message>
 </context>
 <context>
@@ -442,7 +442,7 @@
     <message>
         <location filename="../dndactionmenu.cpp" line="42"/>
         <source>Cannot drop here</source>
-        <translation>Осында тастау мүмкін емес</translation>
+        <translation>Осында сүйреп әкелу мүмкін емес</translation>
     </message>
 </context>
 <context>
@@ -459,20 +459,20 @@
         <location filename="../execfiledialog.cpp" line="40"/>
         <source>This file &apos;%1&apos; seems to be a desktop entry.
 What do you want to do with it?</source>
-        <translation>Бұл &apos;%1&apos; файлы жұмыс үстелінің жазбасы сияқты.
+        <translation>«%1» файлы жұмыс үстелінің жазбасы сияқты.
 Онымен не істегіңіз келеді?</translation>
     </message>
     <message>
         <location filename="../execfiledialog.cpp" line="46"/>
         <source>This text file &apos;%1&apos; seems to be an executable script.
 What do you want to do with it?</source>
-        <translation>Бұл &apos;%1&apos; мәтіндік файлы орындалатын скрипт сияқты.
+        <translation>«%1» мәтіндік файлы орындалатын скрипт сияқты.
 Онымен не істегіңіз келеді?</translation>
     </message>
     <message>
         <location filename="../execfiledialog.cpp" line="51"/>
         <source>This file &apos;%1&apos; is executable. Do you want to execute it?</source>
-        <translation>Бұл &apos;%1&apos; файлы орындалатын файл. Оны орындауды қалайсыз ба?</translation>
+        <translation>«%1» файлы орындалатын файл. Оны орындау керек пе?</translation>
     </message>
 </context>
 <context>
@@ -486,7 +486,7 @@ What do you want to do with it?</source>
         <location filename="../filedialog.cpp" line="116"/>
         <source>Alt+Left</source>
         <comment>Go Back</comment>
-        <translation>Alt+Сол жақ</translation>
+        <translation>Alt+Left</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="122"/>
@@ -497,7 +497,7 @@ What do you want to do with it?</source>
         <location filename="../filedialog.cpp" line="123"/>
         <source>Alt+Right</source>
         <comment>Go Forward</comment>
-        <translation>Alt+Оң жақ</translation>
+        <translation>Alt+Right</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="130"/>
@@ -558,7 +558,7 @@ What do you want to do with it?</source>
     <message>
         <location filename="../filedialog.cpp" line="216"/>
         <source>Show Hidden</source>
-        <translation>Жасырынды көрсету</translation>
+        <translation>Жасырын файлдарды көрсету</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="228"/>
@@ -568,7 +568,7 @@ What do you want to do with it?</source>
     <message>
         <location filename="../filedialog.cpp" line="233"/>
         <source>Show File Tooltips</source>
-        <translation>Файлдардың қалқымалы нұсқауларын көрсету</translation>
+        <translation>Файлдардың қалқымалы көмегін көрсету</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="240"/>
@@ -595,23 +595,23 @@ What do you want to do with it?</source>
         <location filename="../filedialog.cpp" line="681"/>
         <source>%1 already exists.
 Do you want to replace it?</source>
-        <translation>%1 бұрыннан бар.
-Оны алмастырғыңыз келе ме?</translation>
+        <translation>«%1» бұрыннан бар.
+Оны алмастыру керек пе?</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="1035"/>
         <source>Path &quot;%1&quot; does not exist</source>
-        <translation>&quot;%1&quot; жолы табылмады</translation>
+        <translation>«%1» жолы жоқ</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="1049"/>
         <source>&quot;%1&quot; is not a directory</source>
-        <translation>&quot;%1&quot; бума емес</translation>
+        <translation>«%1» бума емес</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="1059"/>
         <source>&quot;%1&quot; is not a file</source>
-        <translation>&quot;%1&quot; файл емес</translation>
+        <translation>«%1» файл емес</translation>
     </message>
     <message>
         <location filename="../filedialog.cpp" line="1213"/>
@@ -662,19 +662,19 @@ Do you want to replace it?</source>
     <message>
         <location filename="../filemenu.cpp" line="90"/>
         <source>Open With...</source>
-        <translation>Көмегімен ашу...</translation>
+        <translation>Басқа қолданбамен ашу...</translation>
     </message>
     <message>
         <location filename="../filemenu.cpp" line="419"/>
         <source>Many files</source>
-        <translation>Көптеген файлдар</translation>
+        <translation>Бірнеше файлды ашу</translation>
     </message>
     <message numerus="yes">
         <location filename="../filemenu.cpp" line="420"/>
         <source>Do you want to open these %1 files?</source>
         <translation>
-            <numerusform>Бұл %1 файлды ашуды шынымен қалайсыз ба?</numerusform>
-            <numerusform>Бұл %1 файлды ашуды шынымен қалайсыз ба?</numerusform>
+            <numerusform>Бұл %1 файлды ашу керек пе?</numerusform>
+            <numerusform>Бұл %1 файлды ашу керек пе?</numerusform>
         </translation>
     </message>
     <message>
@@ -711,7 +711,7 @@ Do you want to replace it?</source>
         <location filename="../filemenu.cpp" line="229"/>
         <location filename="../filemenu.cpp" line="547"/>
         <source>&amp;Move to Trash</source>
-        <translation>Қ&amp;оқыс шелегіне апару</translation>
+        <translation>Қоқыс шелегіне &amp;жылжыту</translation>
     </message>
     <message>
         <location filename="../filemenu.cpp" line="233"/>
@@ -786,8 +786,8 @@ Do you want to replace it?</source>
         <location filename="../fileoperation.cpp" line="318"/>
         <source>Some files cannot be moved to trash can because the underlying file systems don&apos;t support this operation.
 Do you want to delete them instead?</source>
-        <translation>Кейбір файлдарды себетке жылжыту мүмкін емес, себебі негізгі файлдық жүйелер бұл әрекетті қолдамайды.
-Оның орнына оларды жоюды қалайсыз ба?</translation>
+        <translation>Кейбір файлдық жүйелер қоқыс шелегін қолдамайды, сондықтан кейбір файлды оған жылжыту мүмкін емес.
+Бұл файлдарды біржола өшіру керек пе?</translation>
     </message>
     <message>
         <location filename="../fileoperation.cpp" line="404"/>
@@ -799,16 +799,16 @@ Do you want to delete them instead?</source>
         <location filename="../fileoperation.cpp" line="405"/>
         <source>Do you want to delete the selected file(s)?</source>
         <translation>
-            <numerusform>Таңдалған файлды өшіруді шынымен қалайсыз ба?</numerusform>
-            <numerusform>Таңдалған файлдарды өшіруді шынымен қалайсыз ба?</numerusform>
+            <numerusform>Таңдалған файлды өшіру керек пе?</numerusform>
+            <numerusform>Таңдалған файлдарды өшіру керек пе?</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../fileoperation.cpp" line="423"/>
         <source>Do you want to move the selected file(s) to trash can?</source>
         <translation>
-            <numerusform>Таңдалған файлды қоқыс шелегіне тастауды шынымен қалайсыз ба?</numerusform>
-            <numerusform>Таңдалған файлдарды қоқыс шелегіне тастауды шынымен қалайсыз ба?</numerusform>
+            <numerusform>Таңдалған файлды қоқыс шелегіне жылжыту керек пе?</numerusform>
+            <numerusform>Таңдалған файлдарды қоқыс шелегіне жылжыту керек пе?</numerusform>
         </translation>
     </message>
 </context>
@@ -822,7 +822,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../fileoperationdialog.cpp" line="47"/>
         <source>Moving the following files to destination folder:</source>
-        <translation>Келесі файлдарды мақсатты бумаға жылжыту:</translation>
+        <translation>Мына файлдар мақсатты бумаға жылжытылуда:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="50"/>
@@ -832,17 +832,17 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../fileoperationdialog.cpp" line="51"/>
         <source>Copying the following files to destination folder:</source>
-        <translation>Келесі файлдарды мақсатты бумаға көшіру:</translation>
+        <translation>Мына файлдар мақсатты бумаға көшірілуде:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="54"/>
         <source>Trash Files</source>
-        <translation>Файлдарды себетке тастау</translation>
+        <translation>Файлдарды қоқыс шелегіне жылжыту</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="55"/>
         <source>Moving the following files to trash can:</source>
-        <translation>Келесі файлдарды себетке жылжыту:</translation>
+        <translation>Мына файлдар қоқыс шелегіне жылжытылуда:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="58"/>
@@ -852,7 +852,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../fileoperationdialog.cpp" line="59"/>
         <source>Deleting the following files:</source>
-        <translation>Келесі файлдарды өшіру:</translation>
+        <translation>Мына файлдар өшірілуде:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="64"/>
@@ -862,7 +862,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../fileoperationdialog.cpp" line="65"/>
         <source>Creating symlinks for the following files:</source>
-        <translation>Келесі файлдар үшін символдық сілтемелерді жасау:</translation>
+        <translation>Мына файлдарға символдық сілтемелер жасалуда:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="68"/>
@@ -872,17 +872,17 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../fileoperationdialog.cpp" line="69"/>
         <source>Changing attributes of the following files:</source>
-        <translation>Келесі файлдардың атрибуттарын өзгерту:</translation>
+        <translation>Мына файлдардың атрибуттары өзгертілуде:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="74"/>
         <source>Restore Trashed Files</source>
-        <translation>Себеттегі файлдарды қалпына келтіру</translation>
+        <translation>Қоқыс шелегіндегі файлдарды қалпына келтіру</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="75"/>
         <source>Restoring the following files from trash can:</source>
-        <translation>Келесі файлдарды себеттен қалпына келтіру:</translation>
+        <translation>Мына файлдар қоқыс шелегінен қалпына келтірілуде:</translation>
     </message>
     <message>
         <location filename="../fileoperationdialog.cpp" line="149"/>
@@ -921,7 +921,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../filepropsdialog.cpp" line="292"/>
         <source>Files of different types</source>
-        <translation>Әр түрлі түрдегі файлдар</translation>
+        <translation>Түрлері әртүрлі файлдар</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="315"/>
@@ -943,7 +943,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../filepropsdialog.cpp" line="411"/>
         <source>%1 Free of %2</source>
-        <translation>%1 бос, %2 ішінен</translation>
+        <translation>%2 ішінен %1 бос</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="457"/>
@@ -978,12 +978,12 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../filepropsdialog.cpp" line="648"/>
         <source>Apply changes</source>
-        <translation>Өзгерістерді іске асыру</translation>
+        <translation>Өзгерістерді қолдану</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="649"/>
         <source>Do you want to recursively apply these changes to all files and sub-folders?</source>
-        <translation>Осы өзгерістерді барлық файлдар мен ішкі бумаларға рекурсивті түрде іске асыруды қалайсыз ба?</translation>
+        <translation>Осы өзгерістерді бумадағы және оның ішкі бумаларындағы барлық файлға қолдану керек пе?</translation>
     </message>
 </context>
 <context>
@@ -996,7 +996,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../filesearchdialog.cpp" line="157"/>
         <source>You should add at least one directory to search.</source>
-        <translation>Іздеу үшін кемінде бір буманы қосуыңыз керек.</translation>
+        <translation>Іздеу үшін кемінде бір бума қосыңыз.</translation>
     </message>
     <message>
         <location filename="../filesearchdialog.cpp" line="164"/>
@@ -1047,7 +1047,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../foldermenu.cpp" line="105"/>
         <source>Show Hidden</source>
-        <translation>Жасырынды көрсету</translation>
+        <translation>Жасырын файлдарды көрсету</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="140"/>
@@ -1062,22 +1062,22 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../foldermenu.cpp" line="205"/>
         <source>By File Name</source>
-        <translation>Файл аты бойынша</translation>
+        <translation>Файл атауы бойынша</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="206"/>
         <source>By Modification Time</source>
-        <translation>Өзгерту уақыты бойынша</translation>
+        <translation>Өзгертілген уақыты бойынша</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="207"/>
         <source>By Creation Time</source>
-        <translation>Жасау уақыты бойынша</translation>
+        <translation>Жасалған уақыты бойынша</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="210"/>
         <source>By Deletion Time</source>
-        <translation>Өшіру уақыты бойынша</translation>
+        <translation>Өшірілген уақыты бойынша</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="213"/>
@@ -1112,12 +1112,12 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../foldermenu.cpp" line="244"/>
         <source>Folder First</source>
-        <translation>Бума бірінші</translation>
+        <translation>Бумаларды бірінші көрсету</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="252"/>
         <source>Hidden Last</source>
-        <translation>Жасырын соңында</translation>
+        <translation>Жасырын элементтерді соңында көрсету</translation>
     </message>
     <message>
         <location filename="../foldermenu.cpp" line="260"/>
@@ -1145,12 +1145,12 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../foldermodel.cpp" line="319"/>
         <source>Last modified:</source>
-        <translation>Соңғы өзгертілген:</translation>
+        <translation>Соңғы өзгертілген уақыты:</translation>
     </message>
     <message>
         <location filename="../foldermodel.cpp" line="320"/>
         <source>Last accessed:</source>
-        <translation>Соңғы қол жеткізілген:</translation>
+        <translation>Соңғы ашылған уақыты:</translation>
     </message>
     <message>
         <location filename="../foldermodel.cpp" line="321"/>
@@ -1160,7 +1160,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../foldermodel.cpp" line="323"/>
         <source>Created:</source>
-        <translation>Жасалған:</translation>
+        <translation>Жасалған уақыты:</translation>
     </message>
     <message>
         <location filename="../foldermodel.cpp" line="328"/>
@@ -1175,7 +1175,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../foldermodel.cpp" line="396"/>
         <source>Name</source>
-        <translation>Аты</translation>
+        <translation>Атауы</translation>
     </message>
     <message>
         <location filename="../foldermodel.cpp" line="399"/>
@@ -1218,7 +1218,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../folderview.cpp" line="410"/>
         <source>Auto-resize columns</source>
-        <translation>Бағандар өлшемін авто-өзгерту</translation>
+        <translation>Баған өлшемдерін автоматты түрде реттеу</translation>
     </message>
     <message>
         <location filename="../folderview.cpp" line="427"/>
@@ -1231,7 +1231,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../fontbutton.cpp" line="46"/>
         <source>Bold</source>
-        <translation>Жуан</translation>
+        <translation>Қалың</translation>
     </message>
     <message>
         <location filename="../fontbutton.cpp" line="50"/>
@@ -1344,7 +1344,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../placesview.cpp" line="636"/>
         <source>Remove Bookmark</source>
-        <translation>Бетбелгіні өшіру</translation>
+        <translation>Бетбелгіні алып тастау</translation>
     </message>
     <message>
         <location filename="../placesview.cpp" line="646"/>
@@ -1365,7 +1365,7 @@ Do you want to delete them instead?</source>
     <message>
         <location filename="../placesview.cpp" line="661"/>
         <source>Safely Remove</source>
-        <translation>Қауіпсіз өшіру</translation>
+        <translation>Қауіпсіз ажырату</translation>
     </message>
     <message>
         <location filename="../placesview.cpp" line="696"/>
@@ -1406,7 +1406,7 @@ Modified: %2</source>
     <message>
         <location filename="../renamedialog.cpp" line="116"/>
         <source>&lt;p&gt;&lt;b&gt;The file cannot overwrite itself.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please select another name.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Файлды өзінің үстіне жазу мүмкін емес.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Басқа атауын таңдаңыз.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Файлды өзімен алмастыру мүмкін емес.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Басқа атау таңдаңыз.&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1427,7 +1427,7 @@ Modified: %2</source>
     <message>
         <location filename="../core/untrashjob.cpp" line="35"/>
         <source>Cannot untrash file &apos;%s&apos;: original path not known</source>
-        <translation>&apos;%s&apos; файлын қоқыс шелегінен қайтару мүмкін емес: бастапқы жолы белгісіз</translation>
+        <translation>«%s» файлын қоқыс шелегінен қалпына келтіру мүмкін емес: бастапқы жолы белгісіз</translation>
     </message>
 </context>
 <context>
@@ -1470,12 +1470,12 @@ Modified: %2</source>
     <message>
         <location filename="../mount-operation-password.ui" line="137"/>
         <source>Session length is determined by password manager</source>
-        <translation>Сессия ұзақтығы пароль менеджері арқылы анықталады</translation>
+        <translation>Сеанс ұзақтығын пароль менеджері анықтайды</translation>
     </message>
     <message>
         <location filename="../mount-operation-password.ui" line="140"/>
         <source>Remember password for &amp;this session</source>
-        <translation>Парольді &amp;осы сессия үшін есте сақтау</translation>
+        <translation>Парольді &amp;осы сеанс үшін есте сақтау</translation>
     </message>
     <message>
         <location filename="../mount-operation-password.ui" line="150"/>
@@ -1517,7 +1517,7 @@ Modified: %2</source>
     <message>
         <location filename="../utilities.cpp" line="235"/>
         <source>Please enter a new file name:</source>
-        <translation>Жаңа файл атын енгізіңіз:</translation>
+        <translation>Жаңа файл атауын енгізіңіз:</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="236"/>
@@ -1527,7 +1527,7 @@ Modified: %2</source>
     <message>
         <location filename="../utilities.cpp" line="240"/>
         <source>Please enter a new folder name:</source>
-        <translation>Жаңа бума атын енгізіңіз:</translation>
+        <translation>Жаңа бума атауын енгізіңіз:</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="241"/>
@@ -1542,12 +1542,12 @@ Modified: %2</source>
     <message>
         <location filename="../utilities.cpp" line="320"/>
         <source>The name exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Бұл атау бұрыннан бар.</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="692"/>
         <source>Custom Icon Error</source>
-        <translation>Реттелетін таңбашасының қатесі</translation>
+        <translation>Пайдаланушылық таңбаша қатесі</translation>
     </message>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="41"/>
@@ -1557,17 +1557,17 @@ Modified: %2</source>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="319"/>
         <source>Invalid desktop entry file: &apos;%1&apos;</source>
-        <translation>Жарамсыз жұмыс үстелі элементінің файлы: &apos;%1&apos;</translation>
+        <translation>Жарамсыз жұмыс үстелі жазбасының файлы: «%1»</translation>
     </message>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="355"/>
         <source>No default application is set to launch &apos;%1&apos;</source>
-        <translation>&apos;%1&apos; іске қосу үшін әдепкі қолданба орнатылмаған</translation>
+        <translation>«%1» файлын іске қосатын әдепкі қолданба таңдалмаған</translation>
     </message>
     <message>
         <location filename="../core/basicfilelauncher.cpp" line="396"/>
         <source>Cannot set working directory to &apos;%1&apos;: %2</source>
-        <translation>Жұмыс бумасын &apos;%1&apos; ретінде орнату мүмкін емес: %2</translation>
+        <translation>«%1» бумасын жұмыс бумасы ретінде орнату мүмкін емес: %2</translation>
     </message>
     <message>
         <location filename="../placesmodelitem.cpp" line="127"/>
@@ -1591,7 +1591,7 @@ Modified: %2</source>
     <message>
         <location filename="../rename-dialog.ui" line="35"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;There is already a file with the same name in this location.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Do you want to replace the existing file?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Бұл жерде осындай атауы бар файл бұрыннан бар.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Бар файлды алмастыруды қалайсыз ба?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Бұл орында осындай атауы бар файл бұрыннан бар.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Бар файлды алмастыру керек пе?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../rename-dialog.ui" line="76"/>
@@ -1601,12 +1601,12 @@ Modified: %2</source>
     <message>
         <location filename="../rename-dialog.ui" line="122"/>
         <source>&amp;File name:</source>
-        <translation>Файл &amp;аты:</translation>
+        <translation>Файл &amp;атауы:</translation>
     </message>
     <message>
         <location filename="../rename-dialog.ui" line="137"/>
         <source>Apply this option to all existing files</source>
-        <translation>Бұл опцияны барлық бар файлдарға іске асыру</translation>
+        <translation>Бұл баптауды бұрыннан бар барлық файлға қолдану</translation>
     </message>
 </context>
 <context>
@@ -1619,12 +1619,12 @@ Modified: %2</source>
     <message>
         <location filename="../filesearch.ui" line="29"/>
         <source>Name/Location</source>
-        <translation>Аты/Орналасуы</translation>
+        <translation>Атауы/орналасуы</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="35"/>
         <source>File Name Patterns:</source>
-        <translation>Файл атының үлгілері:</translation>
+        <translation>Файл атауының үлгілері:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="44"/>
@@ -1649,7 +1649,7 @@ Modified: %2</source>
     <message>
         <location filename="../filesearch.ui" line="96"/>
         <source>&amp;Remove</source>
-        <translation>Ө&amp;шіру</translation>
+        <translation>Алып &amp;тастау</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="132"/>
@@ -1664,7 +1664,7 @@ Modified: %2</source>
     <message>
         <location filename="../filesearch.ui" line="149"/>
         <source>Only search for files of following types:</source>
-        <translation>Тек келесі түрдегі файлдарды іздеу:</translation>
+        <translation>Тек мына түрдегі файлдарды іздеу:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="155"/>
@@ -1679,7 +1679,7 @@ Modified: %2</source>
     <message>
         <location filename="../filesearch.ui" line="169"/>
         <source>Audio files</source>
-        <translation>Аудио файлдар</translation>
+        <translation>Дыбыс файлдары</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="176"/>
@@ -1704,7 +1704,7 @@ Modified: %2</source>
     <message>
         <location filename="../filesearch.ui" line="220"/>
         <source>File contains:</source>
-        <translation>Файл ішінде бар:</translation>
+        <translation>Файл мазмұнында бар:</translation>
     </message>
     <message>
         <location filename="../filesearch.ui" line="240"/>
