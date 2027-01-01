@@ -1538,7 +1538,7 @@ Değiştirild: %2</translation>
     <message>
         <location filename="../utilities.cpp" line="320"/>
         <source>The name exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bu isim mevcut.</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="692"/>

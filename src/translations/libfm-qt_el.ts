@@ -1542,7 +1542,7 @@ Modified: %2</source>
     <message>
         <location filename="../utilities.cpp" line="320"/>
         <source>The name exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το όνομα υπάρχει.</translation>
     </message>
     <message>
         <location filename="../filepropsdialog.cpp" line="692"/>

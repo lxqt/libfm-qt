@@ -1537,7 +1537,7 @@ Ultima modifica: %2</translation>
     <message>
         <location filename="../utilities.cpp" line="320"/>
         <source>The name exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il nome esiste.</translation>
     </message>
     <message>
         <location filename="../utilities.cpp" line="231"/>
