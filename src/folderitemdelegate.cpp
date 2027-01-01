@@ -515,8 +515,10 @@ bool FolderItemDelegate::eventFilter(QObject* object, QEvent* event) {
             if(auto textEdit = qobject_cast<QTextEdit*>(editor)) {
                 auto txtCur = textEdit->textCursor();
                 txtCur.movePosition(k == Qt::Key_Home ? QTextCursor::Start : QTextCursor::End,
-                                    ke->modifiers() == Qt::ShiftModifier ? QTextCursor::KeepAnchor
-                                                                         : QTextCursor::MoveAnchor);
+                                    (ke->modifiers() == Qt::ShiftModifier
+                                     // for Home/End on the keypad
+                                     || ke->modifiers() == (Qt::ShiftModifier | Qt::KeypadModifier))
+                                        ? QTextCursor::KeepAnchor : QTextCursor::MoveAnchor);
                 textEdit->setTextCursor(txtCur);
                 return true;
             }
